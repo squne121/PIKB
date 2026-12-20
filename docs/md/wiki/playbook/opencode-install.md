@@ -1,0 +1,89 @@
+---
+type: Playbook
+title: OpenCode CLI を導入して最初の応答を確認する
+description: Windows と Linux の導入経路、モデル選択、動作確認を段階ごとに切り分ける。
+tags:
+- opencode
+- setup
+status: stable
+sources:
+- id: oc
+  resource: https://opencode.ai/docs/
+- id: config
+  resource: https://opencode.ai/docs/config/
+- id: providers
+  resource: https://opencode.ai/docs/providers/
+- id: models
+  resource: https://opencode.ai/docs/models/
+generated:
+  by: tool:pikb-r1-ai
+  at: '2026-12-20T12:53:33Z'
+x-pikb-id: PIKB-OC-0001
+x-pikb-target: OpenCode V2 / Windows・Linux
+x-pikb-checked: '2026-12-20'
+x-pikb-evidence: document
+---
+# OpenCode CLI を導入して最初の応答を確認する
+
+**導入作業はファイルと設定を変更する。** 既に導入済みなら、再インストールを省き [日常運用](opencode-operations.md) から始める。保存や通信を許可できない端末には導入しない。
+
+対象は OpenCode V2 の CLI。2026年12月20日に公式資料と npm の配布情報を確認した。`@opencode/cli` 2.6.6 を版の例とする。各 OS での実行結果を示す記事ではない。[^oc]
+
+## 1. 配布物を選ぶ
+
+| 環境 | 選び方 | 確認する点 |
+|---|---|---|
+| Windows | 公式 Intro の Standalone CLI から Windows x64 または ARM64 を取得 | デスクトップ版と CLI を区別する。AVX2 非対応 x64 は baseline を検討 |
+| Linux | アーキテクチャに合う単体版、または npm 配布 | 既存の同名コマンド、インストール先、更新方法を確認 |
+
+Windows の例では公式の単体版を使う。配布元と版を確認して許可された配置先に展開し、配置先で PowerShell から直接起動する。PATH の恒久変更は必須ではない。
+
+```powershell
+Get-Command opencode -All -ErrorAction SilentlyContinue
+.\opencode.exe --version
+.\opencode.exe --help
+```
+
+Linux で npm 経由を選ぶ場合の例。パッケージの取得・書き込み・インストールスクリプトの実行が発生する。許可された個人検証環境で、版を確認してから実施する。権限エラーを管理者権限で押し通さない。[^oc]
+
+```sh
+npm install -g @opencode/cli@2.6.6
+command -v opencode
+opencode --version
+opencode --help
+```
+
+期待するのは選んだ実行ファイルと版が対応し、ヘルプが読めること。ここではまだモデル接続やツールの利用可否を判断できない。
+
+## 2. 会話を始める前に
+
+1. 公開資料だけを扱う個人用の検証場所を選ぶ。親階層の指示、設定、既存プラグインや MCP が読み込まれ得る。信頼できないプロジェクトで起動しない。[^config]
+2. [日常運用のツール制限例](opencode-operations.md) を確認する。最初の応答試験では MCP を接続しない。
+3. 初回接続先、保存される資格情報、履歴、課金、ネットワーク利用を確認する。承認されたプロバイダーがなければ版確認で終了する。
+
+## 3. 初回応答を確認する
+
+Windows なら配置先の実行ファイルをフルパスで指定し、Linux なら `opencode` を実行する。初回接続が必要な場合だけ TUI の `/connect` で選択する。キーは認証画面で扱い、会話本文に書かない。`/models` で目的の接続先とモデルを確認する。[^providers][^models]
+
+```text
+ツールを使わずに、次の文を一文に要約してください。
+「今日は版を確認した。接続試験は明日行う。」
+```
+
+「版を確認し、接続試験は明日行う予定」と同じ意味になり、余計なツール要求がなければ、基本的な応答を確認できた。すべての通信先の安全性を確認したことにはならない。
+
+## 4. つまずいたとき
+
+| 症状 | 最初に切り分けるもの |
+|---|---|
+| 版が違う | 配置先を直接指定した場合と PATH 経由を比較 |
+| モデルが出ない | 接続先、認証、利用権限、設定の優先順位 |
+| 応答の途中で止まる | 入力を短くし、ツールなしで一問だけ再確認。接続・モデル・表示を分ける |
+| 想定外の操作が始まる | 中断し、エージェントと実効権限を確認。追加許可を与えない |
+
+戻す場合は作業を終了し、導入した経路と版を特定して、その配布物だけを対象にする。設定、認証情報、会話履歴の扱いは別に確認し、既存の設定ディレクトリを一括削除しない。
+
+[^oc]: [OpenCode ｜ インストールと配布ファイル](https://opencode.ai/docs/)
+[^config]: [OpenCode ｜ config](https://opencode.ai/docs/config/)
+[^providers]: [OpenCode ｜ providers](https://opencode.ai/docs/providers/)
+[^models]: [OpenCode ｜ models](https://opencode.ai/docs/models/)
