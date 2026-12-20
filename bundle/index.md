@@ -9,11 +9,11 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-21 ｜ 運用ナレッジ ｜ [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md)
+- 2026-12-21 ｜ 運用ナレッジ ｜ [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md)
 - 2026-12-20 ｜ 運用ナレッジ ｜ [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](wiki/playbook/linux-forensics.md)
 - 2026-12-20 ｜ 運用ナレッジ ｜ [SOS と sundiag から必要な証拠を探す](wiki/playbook/diagnostic-evidence.md)
 - 2026-12-20 ｜ 運用ナレッジ ｜ [脆弱性調査の進め方と判定基準](wiki/playbook/vulnerability-assessment.md)
-- 2026-12-20 ｜ 運用ナレッジ ｜ [人と AI が同じ根拠をたどれる記事を書く](wiki/playbook/knowledge-writing.md)
-- 2026-12-20 ｜ 運用ナレッジ ｜ [Windows に OpenCode CLI を導入して最初の応答を確認する](wiki/playbook/opencode-install.md)
 
 ## 脆弱性調査
 
@@ -24,6 +24,8 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
+- [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
+- [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md) — インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
 - [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](wiki/playbook/linux-forensics.md) — 過去の通信を追うための証拠保全、ExaWatcher の探し方、ss・Lsof・監査ログの出力例と照合手順。
 - [SOS と sundiag から必要な証拠を探す](wiki/playbook/diagnostic-evidence.md) — 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 - [脆弱性調査の進め方と判定基準](wiki/playbook/vulnerability-assessment.md) — 製品の影響、稼働条件、修正、被害の有無を分け、手元にある証拠から判断する。

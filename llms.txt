@@ -18,5 +18,7 @@
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](bundle/wiki/playbook/opencode-install.md): 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
 - [OpenCode の権限と会話を管理する](bundle/wiki/playbook/opencode-operations.md): モデルへの入力、ツールの実行、外部通信を分けて確認し、意図しない操作を止める。
 - [OpenCode に Playwright MCP を導入し公開ページを確認する](bundle/wiki/playbook/opencode-playwright.md): V2 のローカル接続、権限を限定した閲覧例、動作確認と停止の方法。
+- [QEMU 検証記 旧版の ss で PID が見つからない理由](bundle/wiki/playbook/qemu-socket-lab.md): TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
+- [公開 RPM で機能の有無を調べる](bundle/wiki/playbook/rpm-research.md): インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
 - [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md): 製品の影響、稼働条件、修正、被害の有無を分け、手元にある証拠から判断する。
 
