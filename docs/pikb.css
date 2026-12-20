@@ -60,3 +60,5 @@ aside.left .flex-component{margin-left:auto;flex:0 1 230px;min-width:0}
 @media print{#quartz-body aside.left.sidebar,.jump,.toggle-procedures,.crumb{display:none!important}#quartz-body .center{max-width:none;padding:0;margin:0}#quartz-body article pre,#quartz-body article pre code{white-space:pre-wrap;overflow-wrap:anywhere}.procedure summary{break-after:avoid}}
 #quartz-body article pre,#quartz-body article pre code{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4}
 #quartz-body article pre code{font-family:ui-monospace,Consolas,"Liberation Mono",monospace}
+
+article blockquote{border-inline-start:3px solid var(--secondary);padding:.15rem 1rem;margin:1rem 0;overflow-wrap:anywhere}article blockquote p{margin:.3rem 0}article h3{scroll-margin-top:5rem}
