@@ -12,8 +12,9 @@
 ## 運用ナレッジ
 
 - [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md): 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
+- [ExaWatcher を脆弱性調査に活用する](bundle/wiki/playbook/exawatcher-vulnerability.md): CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [人と AI が同じ根拠をたどれる記事を書く](bundle/wiki/playbook/knowledge-writing.md): 考え方・作業手順・分析を分ける。フロー図、判定例と反例を含む運用記事と CVE 記事の型。
-- [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md): 過去の通信を追うための証拠保全、ExaWatcher の探し方、ss・Lsof・監査ログの出力例と照合手順。
+- [RHEL・Oracle Linux のフォレンジック調査](bundle/wiki/playbook/linux-forensics.md): 既存ログの保全から、認証・権限利用・プロセス・通信の時系列を照合し、断定できる範囲を判断する。
 - [OpenCode で公開 CVE 記事の根拠を照合する](bundle/wiki/playbook/opencode-cve-review.md): ツールを使わず、提示された公開本文の主張と引用を照合する。
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](bundle/wiki/playbook/opencode-install.md): 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
 - [OpenCode の権限と会話を管理する](bundle/wiki/playbook/opencode-operations.md): モデルへの入力、ツールの実行、外部通信を分けて確認し、意図しない操作を止める。

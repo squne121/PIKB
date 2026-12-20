@@ -4,11 +4,11 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-21 ｜ 運用ナレッジ ｜ [RHEL・Oracle Linux のフォレンジック調査](bundle/wiki/playbook/linux-forensics.md)
+- 2026-12-21 ｜ 運用ナレッジ ｜ [ExaWatcher を脆弱性調査に活用する](bundle/wiki/playbook/exawatcher-vulnerability.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [QEMU 検証記 旧版の ss で PID が見つからない理由](bundle/wiki/playbook/qemu-socket-lab.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [公開 RPM で機能の有無を調べる](bundle/wiki/playbook/rpm-research.md)
-- 2026-12-20 ｜ 運用ナレッジ ｜ [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md)
 - 2026-12-20 ｜ 運用ナレッジ ｜ [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md)
-- 2026-12-20 ｜ 運用ナレッジ ｜ [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md)
 
 ## 脆弱性調査
 
@@ -19,9 +19,10 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
+- [RHEL・Oracle Linux のフォレンジック調査](bundle/wiki/playbook/linux-forensics.md) — 既存ログの保全から、認証・権限利用・プロセス・通信の時系列を照合し、断定できる範囲を判断する。
+- [ExaWatcher を脆弱性調査に活用する](bundle/wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [QEMU 検証記 旧版の ss で PID が見つからない理由](bundle/wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
 - [公開 RPM で機能の有無を調べる](bundle/wiki/playbook/rpm-research.md) — インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
-- [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md) — 過去の通信を追うための証拠保全、ExaWatcher の探し方、ss・Lsof・監査ログの出力例と照合手順。
 - [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md) — 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 - [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md) — 製品の影響、稼働条件、修正、被害の有無を分け、手元にある証拠から判断する。
 - [人と AI が同じ根拠をたどれる記事を書く](bundle/wiki/playbook/knowledge-writing.md) — 考え方・作業手順・分析を分ける。フロー図、判定例と反例を含む運用記事と CVE 記事の型。

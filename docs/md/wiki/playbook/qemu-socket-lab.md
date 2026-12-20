@@ -117,7 +117,7 @@ OL6 系の `56,4` は PID 56 と FD 4。`netstat` は PID 56 を、`lsof` は同
 
 **接続を数えるとき**は、行が表す単位を確認する。今回の二行は両端が同じホストにある一つの接続。別ホストとの通信や複数時刻にまたがる記録を一律に2で割ることはできない。
 
-**記録が見つからないとき**は、待受限定、名前解決、採取間隔、権限、別の名前空間を点検する。この試験はソケット表示の比較に限る。実際に採取ツールがどの引数で動いたかは [ExaWatcher の記録と照合する手順](linux-forensics.md) で確認する。
+**記録が見つからないとき**は、待受限定、名前解決、採取間隔、権限、別の名前空間を点検する。この試験はソケット表示の比較に限る。実際に採取ツールがどの引数で動いたかは [ExaWatcher の記録と照合する手順](exawatcher-vulnerability.md) で確認する。
 
 [^qemu]: [QEMU ｜ Direct Linux Boot](https://www.qemu.org/docs/master/system/linuxboot.html)
 [^six]: [Oracle Linux 6 ｜ 公開配布物の一覧](https://yum.oracle.com/repo/OracleLinux/OL6/9/base/x86_64/index.html)

@@ -70,3 +70,11 @@ article figure.flow{max-width:480px;width:100%;margin:1.5rem auto;color:var(--se
 .flow rect{stroke:var(--secondary);stroke-width:1.4;fill:var(--light)}
 .flow g:first-of-type rect,.flow g:last-of-type rect{fill:var(--highlight)}
 .flow text{fill:var(--dark);font-size:16px;font-family:inherit;font-weight:600}
+
+.supplement{margin:2rem 0 1.25rem}
+.supplement>div>p[role=status]{color:var(--muted);font-size:0.9rem}
+.supplement-body{min-width:0}
+.supplement-body h2{font-size:1.25rem}
+.supplement-body h3{font-size:1.12rem}
+.supplement-body .flow{margin:1.3rem auto}
+.supplement button{margin:.75rem 0}
