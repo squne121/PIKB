@@ -5,10 +5,10 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 ## 最新の更新
 
 - 2026-12-20 ｜ 運用ナレッジ ｜ [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md)
+- 2026-12-20 ｜ 運用ナレッジ ｜ [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md)
+- 2026-12-20 ｜ 運用ナレッジ ｜ [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md)
+- 2026-12-20 ｜ 運用ナレッジ ｜ [人と AI が同じ根拠をたどれる記事を書く](bundle/wiki/playbook/knowledge-writing.md)
 - 2026-12-20 ｜ 運用ナレッジ ｜ [Windows に OpenCode CLI を導入して最初の応答を確認する](bundle/wiki/playbook/opencode-install.md)
-- 2026-12-20 ｜ 脆弱性調査 ｜ [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](bundle/wiki/reference/cve-2026-143223.md)
-- 2026-12-20 ｜ 脆弱性調査 ｜ [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](bundle/wiki/reference/cve-2026-146027.md)
-- 2026-12-20 ｜ 脆弱性調査 ｜ [CVE-2026-143151 TCP 認証の構成によって検証が抜ける問題](bundle/wiki/reference/cve-2026-143151.md)
 
 ## 脆弱性調査
 
@@ -19,14 +19,14 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
-- [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md) — Netstat と Lsof の記録を読み分け、通信相手と PID を OS ログや旧 TFA の資料で照合する。
+- [Linux のフォレンジック調査 ExaWatcher で過去の通信を追う](bundle/wiki/playbook/linux-forensics.md) — 過去の通信を追うための証拠保全、ExaWatcher の探し方、ss・Lsof・監査ログの出力例と照合手順。
+- [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md) — 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
+- [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md) — 製品の影響、稼働条件、修正、被害の有無を分け、手元にある証拠から判断する。
+- [人と AI が同じ根拠をたどれる記事を書く](bundle/wiki/playbook/knowledge-writing.md) — 考え方・作業手順・分析を分ける。フロー図、判定例と反例を含む運用記事と CVE 記事の型。
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](bundle/wiki/playbook/opencode-install.md) — 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
-- [脆弱性調査の進め方と判定基準](bundle/wiki/playbook/vulnerability-assessment.md) — 初動、製品判定、既存の証拠、修正後の再確認。情報源と使う順番を整理する。
 - [OpenCode に Playwright MCP を導入し公開ページを確認する](bundle/wiki/playbook/opencode-playwright.md) — V2 のローカル接続、権限を限定した閲覧例、動作確認と停止の方法。
 - [OpenCode で公開 CVE 記事の根拠を照合する](bundle/wiki/playbook/opencode-cve-review.md) — ツールを使わず、提示された公開本文の主張と引用を照合する。
 - [OpenCode の権限と会話を管理する](bundle/wiki/playbook/opencode-operations.md) — モデルへの入力、ツールの実行、外部通信を分けて確認し、意図しない操作を止める。
-- [SOS と sundiag から必要な証拠を探す](bundle/wiki/playbook/diagnostic-evidence.md) — 新規採取の可否を先に決め、既存資料の時点・対象・収録内容を照合する。
-- [人と AI が同じ根拠をたどれる記事を書く](bundle/wiki/playbook/knowledge-writing.md) — 記事を分ける基準、本文のひな型、公開前の確認と更新方法。
 
 [記事一覧](bundle/index.md) · [サイト内検索](https://squne121.github.io/PIKB/) · [AI 向け目次](llms.txt)
 

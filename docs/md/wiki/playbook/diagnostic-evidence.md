@@ -1,7 +1,7 @@
 ---
 type: Playbook
 title: SOS と sundiag から必要な証拠を探す
-description: 新規採取の可否を先に決め、既存資料の時点・対象・収録内容を照合する。
+description: 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 tags:
 - linux
 - sos
@@ -27,7 +27,7 @@ sources:
   resource: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/generating_sos_reports_for_technical_support/generating-an-sos-report-for-technical-support_generating-sos-reports-for-technical-support
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T12:53:32Z'
+  at: '2026-12-20T13:50:39Z'
 x-pikb-id: PIKB-OPS-0002
 x-pikb-target: Oracle Linux 6・7 / RHEL 8 / Oracle AHF
 x-pikb-checked: '2026-12-20'
@@ -37,7 +37,16 @@ x-pikb-evidence: document
 
 **ファイルを作れない場合は、新規採取を行わない。** 既存資料の閲覧だけで回答できるかを先に調べる。画面表示も制限される場合は、許可された閲覧手段の範囲で止める。
 
-## 1. どの情報が必要か
+```mermaid
+flowchart TD
+    A["対象と時刻をそろえる"] --> B["OS の記録を読む"]
+    A --> C["診断票の根拠を読む"]
+    B --> D["同じ対象の情報だけを照合"]
+    C --> D
+    D --> E["判定と不足を区別する"]
+```
+
+## 1. 考え方　どの情報が必要か
 
 | 目的 | 先に探すもの | 代用できないもの |
 |---|---|---|
@@ -48,7 +57,7 @@ x-pikb-evidence: document
 
 複数ノードの保守では、計算ノード、ストレージセル、管理用コントローラーを別の採取対象として読む。診断を集約したホストが、全ての記録の発生元とは限らない。
 
-## 2. 既存のアーカイブを読む
+## 2. 作業手順　既存のアーカイブを読む
 
 許可された解析場所で人が操作する。次は既存の信頼できる tar をディスクへ展開せず、候補の名前だけ絞る例。圧縮解除に CPU と I/O を使う。取り扱いが不明なアーカイブ、破損、異常なサイズ、重複名があれば中止する。
 
@@ -79,11 +88,25 @@ tar -xOf "$A" -- "$F" | awk '$1=="Linux"{print $3}'
 
 `installed-rpms` がリンクなら、アーカイブ内の `sos_commands/rpm/` にある実体を確認する。Uptrack のインストールだけでは個別の修正を判定できない。適用済み一覧の ID と修正説明が必要になる。[^uptrack]
 
-## 3. sundiag と第三者の診断票
+## 3. 分析　sundiag と第三者の診断票
 
 sundiag は対象別に収集する。AHF では SOS は独立した選択肢で、必ず同梱されるとは限らない。固定のファイル配置は前提にしない。既存の tar なら上の `A` を差し替えて `uname`、`os-info`、`imageinfo`、`sosreport` を探す。ZIP なら一覧は `unzip -Z1 diagnostic.zip` で確認する。アーカイブ中のスクリプトは実行しない。[^ahf]
 
 第三者の診断票では、検出日、対象コンポーネント、製品識別方法、比較したパッケージ版、実行中の版、バックポートやライブパッチの考慮有無を順に見る。版の単純比較だけなら「要照合」とする。[^back]
+
+### 3.1 採取時刻が異なる例
+
+同一ノードについて、既存の資料から次の情報を読み取ったとする。時刻は UTC、記号 A と B は説明用。
+
+```text
+09:00  SOS       uname の起動版 A、導入済み RPM は A と B
+09:30  OS 記録   再起動
+09:45  診断票    最新 RPM B を検出、起動版の根拠なし
+```
+
+1. 09:00 の起動版は A。B は導入済みだが稼働を確認できない。Uptrack の記録がなければ実効版も保留。
+2. 09:30 を境に起動が変わった。09:45 に A を引き継がず、B で起動したとも決めない。再起動後の起動記録や同時点の `uname` が必要。
+3. 09:45 の通信相手を問われたら、RPM 一覧からは判断できない。[ExaWatcher の観測時刻と接続の照合](linux-forensics.md) に進む。
 
 ## 4. 不足時の採取判断
 

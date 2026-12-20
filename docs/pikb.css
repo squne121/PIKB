@@ -64,3 +64,9 @@ aside.left .flex-component{margin-left:auto;flex:0 1 230px;min-width:0}
 article blockquote{border-inline-start:3px solid var(--secondary);padding:.15rem 1rem;margin:1rem 0;overflow-wrap:anywhere}article blockquote p{margin:.3rem 0}article h3{scroll-margin-top:5rem}
 
 article .md-source{display:inline-block;font-size:0.9rem;margin-bottom:1rem}article.portal h2{margin-top:1.6em}article .tabular table{font-size:.97em}
+
+article figure.flow{max-width:480px;width:100%;margin:1.5rem auto;color:var(--secondary)}
+.flow svg{display:block;width:100%;height:auto}
+.flow rect{stroke:var(--secondary);stroke-width:1.4;fill:var(--light)}
+.flow g:first-of-type rect,.flow g:last-of-type rect{fill:var(--highlight)}
+.flow text{fill:var(--dark);font-size:16px;font-family:inherit;font-weight:600}
