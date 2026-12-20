@@ -1,13 +1,21 @@
 ---
 okf_version: "0.3"
 title: "PIKB"
-description: "Linux とインフラ技術の調査ノート"
+description: "Linux とインフラ技術の調査・運用ナレッジ"
 ---
-# PIKB
+# PIKB ｜ インフラ技術ノート
 
-Linux とインフラ技術の調査ノート。公開資料で確認した事実と、環境ごとに照合する項目を分けて掲載しています。
+Linux を中心に、脆弱性の判断と運用手順をまとめています。
 
-## 脆弱性の影響調査
+## 最新の更新
 
-- [CVE-2026-146172 ｜ 32ビットカーネルで XFS の処理が停止する条件](wiki/reference/cve-2026-146172.md) — 影響範囲、成立条件、可用性への影響、修正情報。
-- [Linux カーネルのビット幅と XFS の利用状況を調べる](wiki/playbook/kernel-width.md) — 実機と既存の診断資料で調べる手順。
+- 2026-12-20 ｜ 脆弱性調査 ｜ [CVE-2026-146172 32ビット環境での XFS 処理停止](wiki/reference/cve-2026-146172.md)
+- 2026-12-20 ｜ 運用ナレッジ ｜ [Linux カーネルのビット幅と XFS の利用状況を調べる](wiki/playbook/kernel-width.md)
+
+## 脆弱性調査
+
+- [CVE-2026-146172 32ビット環境での XFS 処理停止](wiki/reference/cve-2026-146172.md) — 発生条件と影響、実機・SOS・診断アーカイブでの確認コマンドと判定例。
+
+## 運用ナレッジ
+
+- [Linux カーネルのビット幅と XFS の利用状況を調べる](wiki/playbook/kernel-width.md) — 実機、sos report、製品別の診断資料から稼働カーネルと対象パスの情報を照合する。

@@ -1,18 +1,20 @@
-# PIKB ｜ Personal Infrastructure Knowledge Base
+# PIKB ｜ インフラ技術ノート
 
-Linux とインフラ技術の調査ノートです。各記事に判断の条件、確認日、一次資料を記載しています。以下のリンクから GitHub 上で本文を読めます。
+Linux を中心に、脆弱性の判断と運用手順をまとめています。
 
-## 脆弱性の影響調査
+## 最新の更新
 
-| 目的 | 記事 |
-|---|---|
-| 問題の概要・成立条件・影響を知る | [CVE-2026-146172 ｜ 32ビットカーネルで XFS の処理が停止する条件](bundle/wiki/reference/cve-2026-146172.md) |
-| 実機や診断資料で調べる | [Linux カーネルのビット幅と XFS の利用状況](bundle/wiki/playbook/kernel-width.md) |
+- 2026-12-20 ｜ 脆弱性調査 ｜ [CVE-2026-146172 32ビット環境での XFS 処理停止](bundle/wiki/reference/cve-2026-146172.md)
+- 2026-12-20 ｜ 運用ナレッジ ｜ [Linux カーネルのビット幅と XFS の利用状況を調べる](bundle/wiki/playbook/kernel-width.md)
 
-[記事一覧](bundle/index.md) · [検索できるサイト](https://squne121.github.io/PIKB/) · [AI 向け目次](llms.txt)
+## 脆弱性調査
 
-## 読み方
+- [CVE-2026-146172 32ビット環境での XFS 処理停止](bundle/wiki/reference/cve-2026-146172.md) — 発生条件と影響、実機・SOS・診断アーカイブでの確認コマンドと判定例。
 
-製品系列の評価と、個々の環境で条件がそろうかどうかを区別してください。更新やバックポートで評価は変わります。運用判断の際は記事の確認日と配布元の最新情報を照合してください。
+## 運用ナレッジ
 
-本文は Open Knowledge Format v0.3 に沿った Markdown です。記事の内容は公開資料に基づく技術情報です。診断ファイルやシステム固有の情報を投稿しないでください。
+- [Linux カーネルのビット幅と XFS の利用状況を調べる](bundle/wiki/playbook/kernel-width.md) — 実機、sos report、製品別の診断資料から稼働カーネルと対象パスの情報を照合する。
+
+[記事一覧](bundle/index.md) · [サイト内検索](https://squne121.github.io/PIKB/) · [AI 向け目次](llms.txt)
+
+確認日と配布元の最新情報を照合してください。診断資料や個別環境の情報は投稿しないでください。

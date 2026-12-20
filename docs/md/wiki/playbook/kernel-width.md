@@ -16,9 +16,13 @@ sources:
   resource: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/generating_sos_reports_for_technical_support/generating-an-sos-report-for-technical-support_generating-sos-reports-for-technical-support
 - id: linux
   resource: https://lists.openwall.net/linux-cve-announce/2026/12/16/274
+- id: ol6
+  resource: https://yum.oracle.com/repo/OracleLinux/OL6/9/base/x86_64/index.html
+- id: ol7
+  resource: https://yum.oracle.com/repo/OracleLinux/OL7/9/base/x86_64/index.html
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T11:23:13Z'
+  at: '2026-12-20T11:48:07Z'
 x-pikb-id: PIKB-SEC-0001
 x-pikb-target: Linux / RPM 系 / XFS / sos report
 x-pikb-checked: '2026-12-20'
@@ -62,32 +66,29 @@ FSTYPE が xfs なら、このパスで報告経路を検討する。他の形�
 
 ## 3. 既存の sos report を調べる
 
-採取時点の状態を示す診断資料を使う。対象ホストと採取日時を確認し、更新や再起動後の現状と混同しない。アーカイブの内容や実際の値を外部へ転送しない。[^redhat]
-
-許可された場所で展開済みのレポートのルートに移動し、ファイル名の候補を調べる。次の例はファイルの中身やリンク先を実行しない。
+採取した時点と、確認したい時点の再起動・カーネル更新の有無を確認する。以下は展開済みレポートのルートでの探索例。診断情報を外部に送らない。[^redhat]
 
 ```sh
 find . \( -type f -o -type l \) \( -name 'uname*' -o -name 'config-*' -o -name 'mount*' -o -name 'findmnt*' -o -name 'installed-rpms*' \) -print
 ```
 
-| 探す記録の例 | 読み取る内容 |
-|---|---|
-| uname、sos_commands/kernel/uname* | uname -a のリリース、アーキテクチャ。先頭のホスト名は転記不要 |
-| boot/config-* | uname と同じリリースの CONFIG_64BIT、CONFIG_X86_32、CONFIG_XFS_FS |
-| installed-rpms* | 該当版の配布パッケージ。複数の版があっても稼働版を優先 |
-| mount、proc/mounts、proc/self/mountinfo、sos_commands/filesys/ 配下 | 対象のマウントポイント、ファイルシステムの種別 |
+| 優先順位 | 記録 | 読み方 |
+|---|---|---|
+| 1 | uname、sos_commands/kernel/uname_-a | 第3フィールドの稼働リリースとアーキテクチャ |
+| 2 | installed-rpms、収録されていれば boot/config-* | 同じリリースのビルド情報。別バージョンは混ぜない |
+| 3 | mount、sos_commands/filesys/mount_-l、proc/self/mountinfo | 対象パスを含む最も深いマウントの種別 |
 
-sos の kernel と filesys プラグインの実装を参照した。収集される項目は版、設定、権限、プラグインの選択で変わる。リンクは展開先の通常ファイルを指すことを確認し、欠落だけで非該当と判断しない。[^kernel][^filesys]
+収集内容は版によって異なる。新しい実装で採取対象のカーネル設定も、旧版での存在を前提にできない。採取物の外を指すリンクは開かない。[^kernel][^filesys][^ol6][^ol7]
 
-## 4. 製品別の診断アーカイブを調べる
+## 4. 記録の残し方
 
-収集一覧で採取日時とノードの役割を確認し、OS 情報、稼働版、起動設定、マウント一覧の順に探す。ファームウェア版、管理画面の CPU 情報、別ノードの uname だけでは代用できない。必要な記録がない場合は、製品の公開アドバイザリやサポートされた照会手段で不足を補う。
+稼働版、アーキテクチャ、対応するパッケージ、マウント種別を同じ採取時点で照合する。設定が欠ける場合は、同じ版の公開パッケージを確認する。資料が矛盾する場合は、実機や別の正式な記録で再確認できるまで保留する。
 
-## 5. 判定を残す
-
-判定時点、確認した条件、根拠、不足情報、次の確認を記録する。脆弱なコードが含まれるか、該当処理に到達できるか、実際に異常が起きたかを分ける。情報不足は「未確認」とする。
+具体例は [CVE-2026-146172 の調査記事](../reference/cve-2026-146172.md) に掲載。圧縮された SOS の照会、その他の診断資料の探索、結果別の対処を一つの記事で確認できる。
 
 [^kernel]: [sos の kernel プラグイン](https://github.com/sosreport/sos/blob/f3d83fff32d4c1a5012de93b97d73f601efc57c1/sos/report/plugins/kernel.py)
 [^filesys]: [sos の filesys プラグイン](https://github.com/sosreport/sos/blob/f3d83fff32d4c1a5012de93b97d73f601efc57c1/sos/report/plugins/filesys.py)
 [^redhat]: [Red Hat の sos report 収集ガイド](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/generating_sos_reports_for_technical_support/generating-an-sos-report-for-technical-support_generating-sos-reports-for-technical-support)
 [^linux]: [Linux カーネル CVE チームの公表資料](https://lists.openwall.net/linux-cve-announce/2026/12/16/274)
+[^ol6]: [Oracle Linux 6 の sos 調査に使用した配布一覧](https://yum.oracle.com/repo/OracleLinux/OL6/9/base/x86_64/index.html)
+[^ol7]: [Oracle Linux 7 の sos 調査に使用した配布一覧](https://yum.oracle.com/repo/OracleLinux/OL7/9/base/x86_64/index.html)
