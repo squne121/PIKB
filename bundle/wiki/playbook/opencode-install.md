@@ -1,9 +1,10 @@
 ---
 type: Playbook
-title: OpenCode CLI を導入して最初の応答を確認する
-description: Windows と Linux の導入経路、モデル選択、動作確認を段階ごとに切り分ける。
+title: Windows に OpenCode CLI を導入して最初の応答を確認する
+description: 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
 tags:
 - opencode
+- windows
 - setup
 status: stable
 sources:
@@ -17,40 +18,41 @@ sources:
   resource: https://opencode.ai/docs/models/
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T12:53:33Z'
+  at: '2026-12-20T13:19:01Z'
 x-pikb-id: PIKB-OC-0001
-x-pikb-target: OpenCode V2 / Windows・Linux
+x-pikb-target: OpenCode V2 / Windows / PowerShell
 x-pikb-checked: '2026-12-20'
 x-pikb-evidence: document
 ---
-# OpenCode CLI を導入して最初の応答を確認する
+# Windows に OpenCode CLI を導入して最初の応答を確認する
 
 **導入作業はファイルと設定を変更する。** 既に導入済みなら、再インストールを省き [日常運用](opencode-operations.md) から始める。保存や通信を許可できない端末には導入しない。
 
-対象は OpenCode V2 の CLI。2026年12月20日に公式資料と npm の配布情報を確認した。`@opencode/cli` 2.6.6 を版の例とする。各 OS での実行結果を示す記事ではない。[^oc]
+対象は Windows 用 OpenCode V2 の CLI。2026年12月20日に公式資料を確認した。Windows 実機での試験は未実施。[^oc]
 
 ## 1. 配布物を選ぶ
 
-| 環境 | 選び方 | 確認する点 |
-|---|---|---|
-| Windows | 公式 Intro の Standalone CLI から Windows x64 または ARM64 を取得 | デスクトップ版と CLI を区別する。AVX2 非対応 x64 は baseline を検討 |
-| Linux | アーキテクチャに合う単体版、または npm 配布 | 既存の同名コマンド、インストール先、更新方法を確認 |
-
-Windows の例では公式の単体版を使う。配布元と版を確認して許可された配置先に展開し、配置先で PowerShell から直接起動する。PATH の恒久変更は必須ではない。
+まず PowerShell で既存のコマンドと OS のアーキテクチャを確認する。既に利用中の版があれば、入れ替えの要否を判断する。
 
 ```powershell
 Get-Command opencode -All -ErrorAction SilentlyContinue
-.\opencode.exe --version
-.\opencode.exe --help
+$runtime = [System.Runtime.InteropServices.RuntimeInformation]
+$runtime::OSArchitecture
 ```
 
-Linux で npm 経由を選ぶ場合の例。パッケージの取得・書き込み・インストールスクリプトの実行が発生する。許可された個人検証環境で、版を確認してから実施する。権限エラーを管理者権限で押し通さない。[^oc]
+公式 Intro の単体 CLI ダウンロード欄で、Windows の該当する配布物を選ぶ。デスクトップアプリと CLI は別の配布物。[^oc]
 
-```sh
-npm install -g @opencode/cli@2.6.6
-command -v opencode
-opencode --version
-opencode --help
+| OS と CPU | 選ぶ配布物 |
+|---|---|
+| X64 で AVX2 対応 | Windows x64 |
+| X64 で AVX2 非対応 | Windows x64 baseline |
+| Arm64 | Windows ARM64 |
+
+OS アーキテクチャの表示だけでは AVX2 対応は分からない。CPU 仕様と仮想環境で利用可能な機能を照合する。配布元と版を確認して許可された場所に展開し、実行ファイルのあるディレクトリで次を確認する。PATH の恒久変更や管理者としての起動は前提にしない。
+
+```powershell
+.\opencode.exe --version
+.\opencode.exe --help
 ```
 
 期待するのは選んだ実行ファイルと版が対応し、ヘルプが読めること。ここではまだモデル接続やツールの利用可否を判断できない。
@@ -63,7 +65,13 @@ opencode --help
 
 ## 3. 初回応答を確認する
 
-Windows なら配置先の実行ファイルをフルパスで指定し、Linux なら `opencode` を実行する。初回接続が必要な場合だけ TUI の `/connect` で選択する。キーは認証画面で扱い、会話本文に書かない。`/models` で目的の接続先とモデルを確認する。[^providers][^models]
+公開資料だけの検証場所で PowerShell を開き、配置先をフルパスで指定して起動する。次のパスは例。実際の配置先に置き換える。
+
+```powershell
+& 'C:\Tools\OpenCode\opencode.exe'
+```
+
+初回接続が必要な場合だけ TUI の `/connect` で選択する。キーは認証画面で扱い、会話本文に書かない。`/models` で目的の接続先とモデルを確認する。[^providers][^models]
 
 ```text
 ツールを使わずに、次の文を一文に要約してください。
