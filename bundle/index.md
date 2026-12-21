@@ -9,14 +9,17 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
+- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md)
+- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md)
-- 2026-12-21 ｜ 運用ナレッジ ｜ [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md)
-- 2026-12-21 ｜ 運用ナレッジ ｜ [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md)
-- 2026-12-21 ｜ 運用ナレッジ ｜ [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md)
 
 ## 脆弱性調査
 
+- [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md) — DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
+- [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md) — 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
+- [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md) — SSL を受け付けるプロセスと接続経路を特定し、検査停止がメール配送にどう影響するかを判断する。
 - [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](wiki/reference/cve-2026-143223.md) — AF_UNIX の回収処理で起こる通信障害。標準の64ビット RHEL で条件外となる理由を示す。
 - [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](wiki/reference/cve-2026-146027.md) — 64ビットカーネルの互換処理で保護が外れ得る。XFRM 設定とアプリの動作を確認する。
 - [CVE-2026-143151 TCP 認証の構成によって検証が抜ける問題](wiki/reference/cve-2026-143151.md) — TCP-MD5 と TCP-AO の組み合わせで判断する。64ビットでも確認が必要。
