@@ -1,7 +1,7 @@
 ---
 type: Playbook
-title: OpenCode の権限と会話を管理する
-description: モデルへの入力、ツールの実行、外部通信を分けて確認し、意図しない操作を止める。
+title: Windows 版 OpenCode の権限と更新確認を管理する
+description: OpenCode 2.5.1 の更新確認とモデル一覧の自動取得を個別に管理する。設定ファイル、起動方法、権限、配布前の確認手順。
 tags:
 - opencode
 - permissions
@@ -19,17 +19,37 @@ sources:
   resource: https://opencode.ai/docs/agents/
 - id: tui
   resource: https://opencode.ai/docs/cli/tui/
+- id: release
+  resource: https://github.com/anomalyco/opencode/releases/tag/v2.5.1
+- id: update
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/services/updater.ts
+- id: boot
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/server-process.ts
+- id: catalog
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/core/src/models-dev.ts
+- id: routes
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/server/src/routes.ts
+- id: default
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/commands/handlers/default.ts
+- id: global
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/util/src/global.ts
+- id: roots
+  resource: https://github.com/anomalyco/opencode/blob/v2.5.1/packages/util/src/global-roots.ts
+- id: setlocal
+  resource: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T12:53:34Z'
+  at: '2026-12-21T03:28:12Z'
 x-pikb-id: PIKB-OC-0002
-x-pikb-target: OpenCode V2 / TUI・設定
-x-pikb-checked: '2026-12-20'
-x-pikb-evidence: document
+x-pikb-target: Windows 版 OpenCode 2.5.1 / CLI・TUI
+x-pikb-checked: '2026-12-21'
+x-pikb-evidence: mixed
 ---
-# OpenCode の権限と会話を管理する
+# Windows 版 OpenCode の権限と更新確認を管理する
 
-**文章の整理だけなら、ツールを使わない構成から始める。** 作業用ファイルの作成やログの提出は前提にしない。OpenCode 自体が扱う履歴・設定・キャッシュやモデルへの送信を許容できない場所では起動しない。
+**本体の更新確認とモデル一覧の自動取得は別々に設定します。** Windows 向けの配布例と検証結果は第3節にまとめました。
+
+文章の整理だけなら、ツールを使わない構成から始める。作業用ファイルの作成やログの提出は前提にしない。OpenCode 自体が扱う履歴・設定・キャッシュやモデルへの送信を許容できない場所では起動しない。
 
 ## 1. 何を許可するか
 
@@ -58,14 +78,83 @@ OpenCode のネットワーク設定とブラウザーなど別プロセスの�
 
 Plan の説明には “shell commands remain permission-controlled” とある。Plan を選んだだけでシェルや計画ファイルの作成を完全に防げるとは限らない。[^agents]
 
-## 3. 日常の使い分け
+## 3. Windows で更新確認とモデル一覧の自動取得を管理する
+
+**OpenCode 2.5.1 の Windows 版 CLI を対象に、メンバーが同じ設定で TUI を起動する場合を考えます。** 本体の更新確認はユーザー共通の設定ファイルで止められます。公開モデル一覧の自動取得も止める場合は、同じ設定ファイルだけでは足りません。[^release][^config][^boot]
+
+| 目的 | 設定する場所 | 範囲 |
+|---|---|---|
+| 本体の新しい版を起動時や定期的に確認しない | グローバル設定の `update` | CLI の自動確認。手動更新やパッケージ管理ツールは別 |
+| 公開モデル一覧を自動取得しない | 起動するプロセスに `OPENCODE_DISABLE_MODELS_FETCH=1` を渡す | OpenCode のカタログ取得。内蔵・キャッシュ済みの候補は残り得る |
+| 利用できるモデルや外部通信先を制限する | プロバイダーの構成、認可、ネットワークの制御 | 上の二つだけでは保証できない |
+
+ここでの「モデル一覧」は `models.opencode.ai` から取得するカタログです。`/models` での候補の絞り込み、接続先によるモデル列挙、推論リクエスト、Web 検索とは経路が異なります。候補が画面に残るだけでは取得の有無を判断できません。[^catalog][^network]
+
+### 3.1 本体の更新確認を止める
+
+標準の配置先はユーザーごとの `%USERPROFILE%\.config\opencode\opencode.jsonc` です。構成ディレクトリを変更している場合は、実際の読込先を確認します。これは全プロジェクトに共通のユーザー設定です。[^roots][^global][^update]
+
+```json
+{
+  "update": "disable"
+}
+```
+
+既存ファイルがある場合は、最上位の `update` だけを追加または修正します。例でファイル全体を上書きすると、接続先や権限設定が失われます。別の設定例と組み合わせる場合も、最上位のオブジェクトは一つです。
+
+- `"disable"` は更新確認を省略します。`"notify"` は確認して通知する既定値です。`"auto"` は自動インストールを許可します。[^config]
+- 2.5.1 の更新処理はグローバル設定ディレクトリの `config.json`、`opencode.json`、`opencode.jsonc` の順に調べ、最後に認識できた値を採ります。プロジェクト直下だけの指定は効きません。管理用ディレクトリに置くだけでこの処理に効くとも判断できません。[^update]
+- 自動確認を停止する場合は、配布担当者が更新情報とセキュリティ修正を確認し、試験済みの版を配り直す時期を決めます。
+
+### 3.2 モデル一覧の自動取得を止める
+
+2.5.1 のサーバー起動処理は環境変数を読み、カタログ取得の可否を決めます。`opencode.jsonc` に同名のキーを追加して無効にする設定は、この起動経路では確認できません。[^boot][^routes][^catalog]
+
+**設定ファイルしか配布できない場合**は、3.1 で止められるのは本体の更新確認までです。モデル一覧の自動取得停止が必須なら、配布条件を満たすまで展開を保留します。
+
+**起動用ファイルも配布できる場合**は、管理者が確認した `opencode.exe` と同じ保護されたフォルダーに次の `Start-OpenCode.cmd` を置きます。利用者は許可された作業フォルダーから、このファイルをフルパスで呼び出します。作業フォルダーは起動元のままです。
+
+```bat
+@echo off
+setlocal EnableExtensions DisableDelayedExpansion
+if not exist "%~dp0opencode.exe" exit /b 2
+set "OPENCODE_DISABLE_MODELS_FETCH=1"
+"%~dp0opencode.exe"
+exit /b %errorlevel%
+```
+
+`setlocal` はバッチ内の変数変更を局所化します。ユーザーや端末の環境変数を永続変更せず、起動する子プロセスに値を渡せます。実行ファイルを直接起動した場合や、すでに起動していたサーバーには適用されません。起動用ファイルの利用は強制的な通信制限にはなりません。[^setlocal][^boot]
+
+### 3.3 配布前に確かめること
+
+1. **対象を固定する。** 公式配布元、版、CPU、実行ファイルのハッシュ、設定の読込先を確認します。Desktop 版、IDE 拡張、別サーバー接続は別の試験対象です。
+2. **条件を比較する。** 個人の隔離した検証環境で、条件ごとに新しいプロセスと独立した設定・キャッシュを使います。認証情報や実データを入力せず、外部要求を拒否するローカルプロキシの記録と、許可されたネットワーク記録を照合します。
+3. **宛先ごとに判定する。** 既定条件で要求を観測できた経路について、設定後の起動時と定期処理を比較します。対象版の実装上の間隔はモデル一覧が5分、本体の確認が10分です。起動後12分以上を試験の目安とし、キャッシュ、遅延、再試行を考慮します。[^catalog][^default]
+4. **配布可否を判断する。** 起動失敗、観測経路不明、想定外の宛先、直接起動時との差異が未解決なら判定を保留します。戻す場合は変更前の設定値と起動経路を復元し、新しいプロセスで再確認します。
+
+#### 観測例と限界
+
+**Windows Server 2022 の既存試験**　2.5.1 の模擬 CLI 試験で、ローカル拒否プロキシを使った7回すべてに `models.opencode.ai` への要求が各2件ありました。`opencode.ai` は各0件でした。これは模擬の Web 取得を伴う CLI の記録です。上記の起動用ファイルによる抑止効果は Windows で未確認です。
+
+**同版の比較試験（2026年12月21日）**　別の隔離環境で公式 Linux x64 版の TUI を疑似端末から起動し、各条件1回、約15秒の起動時の要求を比較しました。数字はローカル拒否プロキシで観測した要求件数です。外部サーバーへの到達件数ではありません。
+
+| `update` の指定 | モデル一覧の取得停止 | `opencode.ai` | `models.opencode.ai` |
+|---|---|---:|---:|
+| 指定なし | なし | 1 | 3 |
+| グローバルで `"disable"` | なし | 0 | 3 |
+| グローバルで `"disable"` | あり | 0 | 0 |
+| プロジェクトだけで `"disable"` | あり | 1 | 0 |
+
+グローバル設定だけを変更した行では、モデル一覧の要求が残りました。両方が0件だった行でも、定期処理、プロキシを通らない経路、プラグイン、MCP、実モデル利用時の通信は未検証です。
+
+## 4. 日常の使い分け
 
 1. `/new` で目的が異なる作業を分ける。新しい会話が永続設定や既存履歴を消すわけではない。
 2. `/models` と `/agents` で選択を確認する。問いを一つに絞り、公開された入力、出力形式、禁止操作を先に示す。[^tui]
 3. 回答中の出典と本文を照合する。推測や確認していない行為が「実施済み」に変わっていないかを見る。
 4. 権限要求、同じツールの繰り返し、入力にない固有名詞が出たら中断する。新しい会話で短い公開例を使い、モデル選択、指示、ツールの順に切り分ける。
 
-## 4. 次に読む記事
+## 5. 次に読む記事
 
 - [公開された CVE 記事を読み合わせる](opencode-cve-review.md)　ツールなしの使い方。
 - [Playwright MCP で公開ページを確認する](opencode-playwright.md)　ブラウザーの利用自体が許可されている場合の別構成。
@@ -76,3 +165,12 @@ Plan の説明には “shell commands remain permission-controlled” とある
 [^mcp-servers]: [OpenCode ｜ mcp-servers](https://opencode.ai/docs/mcp-servers/)
 [^agents]: [OpenCode ｜ agents](https://opencode.ai/docs/agents/)
 [^tui]: [OpenCode ｜ TUI](https://opencode.ai/docs/cli/tui/)
+[^release]: [OpenCode v2.5.1 公式配布物](https://github.com/anomalyco/opencode/releases/tag/v2.5.1)
+[^update]: [v2.5.1 ｜ 設定の優先順位と更新判定](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/services/updater.ts)
+[^boot]: [v2.5.1 ｜ サーバーの起動オプション](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/server-process.ts)
+[^catalog]: [v2.5.1 ｜ カタログの取得とキャッシュ](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/core/src/models-dev.ts)
+[^routes]: [v2.5.1 ｜ カタログ設定の受け渡し](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/server/src/routes.ts)
+[^default]: [v2.5.1 ｜ TUI の更新確認](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/cli/src/commands/handlers/default.ts)
+[^global]: [v2.5.1 ｜ 設定ディレクトリの選択](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/util/src/global.ts)
+[^roots]: [v2.5.1 ｜ ホームからの既定パス](https://github.com/anomalyco/opencode/blob/v2.5.1/packages/util/src/global-roots.ts)
+[^setlocal]: [Microsoft Learn ｜ setlocal](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal)

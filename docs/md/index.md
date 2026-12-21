@@ -9,11 +9,11 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-21 ｜ 運用ナレッジ ｜ [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md)
-- 2026-12-20 ｜ 運用ナレッジ ｜ [SOS と sundiag から必要な証拠を探す](wiki/playbook/diagnostic-evidence.md)
 
 ## 脆弱性調査
 
@@ -24,6 +24,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
+- [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md) — OpenCode 2.5.1 の更新確認とモデル一覧の自動取得を個別に管理する。設定ファイル、起動方法、権限、配布前の確認手順。
 - [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
 - [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
@@ -34,4 +35,3 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](wiki/playbook/opencode-install.md) — 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
 - [OpenCode に Playwright MCP を導入し公開ページを確認する](wiki/playbook/opencode-playwright.md) — V2 のローカル接続、権限を限定した閲覧例、動作確認と停止の方法。
 - [OpenCode で公開 CVE 記事の根拠を照合する](wiki/playbook/opencode-cve-review.md) — ツールを使わず、提示された公開本文の主張と引用を照合する。
-- [OpenCode の権限と会話を管理する](wiki/playbook/opencode-operations.md) — モデルへの入力、ツールの実行、外部通信を分けて確認し、意図しない操作を止める。
