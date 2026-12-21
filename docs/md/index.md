@@ -24,7 +24,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
-- [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 既存ログの保全から、認証・権限利用・プロセス・通信の時系列を照合し、断定できる範囲を判断する。
+- [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
 - [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
 - [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md) — インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
