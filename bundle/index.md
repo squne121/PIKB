@@ -9,14 +9,15 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md)
 - 2026-12-21 ｜ 運用ナレッジ ｜ [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md)
-- 2026-12-21 ｜ 運用ナレッジ ｜ [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md)
 
 ## 脆弱性調査
 
+- [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md) — ISO9660 の圧縮データを読むプロセスを特定し、32ビット版の利用と Oracle Linux の修正を照合する。
 - [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md) — DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
 - [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md) — 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
 - [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md) — SSL を受け付けるプロセスと接続経路を特定し、検査停止がメール配送にどう影響するかを判断する。
