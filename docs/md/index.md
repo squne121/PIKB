@@ -17,7 +17,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 脆弱性調査
 
-- [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md) — ISO9660 の圧縮データを読むプロセスを特定し、32ビット版の利用と Oracle Linux の修正を照合する。
+- [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md) — PID が分からないときの調査順序、同梱版の確認、採取済み SOS・sundiag の読み方を Oracle Linux 6・7 で比較する。
 - [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md) — DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
 - [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md) — 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
 - [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md) — SSL を受け付けるプロセスと接続経路を特定し、検査停止がメール配送にどう影響するかを判断する。
