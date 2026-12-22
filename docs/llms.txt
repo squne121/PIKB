@@ -15,6 +15,7 @@
 
 ## 運用ナレッジ
 
+- [tc と HTB で宛先別に帯域を制御する](md/wiki/playbook/tc-htb.md): 同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。
 - [SOS と sundiag から必要な証拠を探す](md/wiki/playbook/diagnostic-evidence.md): 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 - [ExaWatcher を脆弱性調査に活用する](md/wiki/playbook/exawatcher-vulnerability.md): CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [人と AI が同じ根拠をたどれる記事を書く](md/wiki/playbook/knowledge-writing.md): 考え方・作業手順・分析を分ける。フロー図、判定例と反例を含む運用記事と CVE 記事の型。

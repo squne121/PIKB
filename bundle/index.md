@@ -9,6 +9,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-22 ｜ 運用ナレッジ ｜ [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md)
@@ -28,6 +29,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
+- [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md) — 同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。
 - [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md) — OpenCode 2.5.1 の更新確認とモデル一覧の自動取得を個別に管理する。設定ファイル、起動方法、権限、配布前の確認手順。
 - [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
 - [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr"><head><title>tc と HTB で宛先別に帯域を制御する</title><meta charset="utf-8"/><link rel="preload" href="../../index-f2e221d6.css" as="style"/><link rel="preload" href="../../prescript-c90dcbf0.js" as="script"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta property="og:site_name" content="PIKB"/><meta property="og:title" content="tc と HTB で宛先別に帯域を制御する"/><meta property="og:type" content="article"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="tc と HTB で宛先別に帯域を制御する"/><meta name="twitter:description" content="同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。"/><meta property="og:description" content="同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。"/><meta property="og:image:alt" content="同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。"/><meta property="og:image" content="https://squne121.github.io/PIKB/static/og-image.png"/><meta property="og:image:url" content="https://squne121.github.io/PIKB/static/og-image.png"/><meta name="twitter:image" content="https://squne121.github.io/PIKB/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="squne121.github.io/PIKB"/><meta property="og:url" content="https://squne121.github.io/PIKB/wiki/playbook/tc-htb"/><meta property="twitter:url" content="https://squne121.github.io/PIKB/wiki/playbook/tc-htb"/><link rel="canonical" href="https://squne121.github.io/PIKB/wiki/playbook/tc-htb"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="同じ /24 の中で特定の /32 を優先する。u32 の pref・order と HTB の帯域配分を分けて確認し、rc.local または systemd で起動時に復元する。"/><meta name="generator" content="Pandoc"/><link href="../../index-f2e221d6.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c4e23b99.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-1ba8be80.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-afa57de6.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-c90dcbf0.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() }).catch(e => { console.warn("[Quartz] Could not load ../../static/contentIndex.json (" + e.message + "); is configuration.contentIndex disabled?"); return {} });window.quartzStaticUrl = new URL("../../static/", location.href).href</script><link rel="stylesheet" href="../../pikb.css"/><link rel="alternate" type="text/markdown" href="../../md/wiki/playbook/tc-htb.md"/><link rel="describedby" href="../../llms.txt"/></head><body data-slug="wiki/playbook/tc-htb" data-basepath="/PIKB"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><aside class="left sidebar" data-sidebar-mode="fit"><a class="brand" href="../../"><img width="34" height="34" alt="" src="../../static/icon.png"/>PIKB</a><nav class="sections" aria-label="カテゴリ"><a href="../../wiki/reference/">脆弱性調査</a><a href="../../wiki/playbook/">運用ナレッジ</a></nav><div class="mobile-only"><div class="spacer" data-quartz-plugin="spacer" data-quartz-component="Spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search" data-quartz-plugin="search" data-quartz-component="Search"><button class="search-button" aria-label="検索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>検索</p></button><div class="search-container mod-dim"><div class="search-space" data-preview="true"><div class="search-preview popover hover-popover"></div><div class="search-prompt prompt"><input autocomplete="off" class="search-bar prompt-input" name="search" type="text" aria-label="何かを検索..." placeholder="何かを検索..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="ダークモード" data-quartz-plugin="darkmode" data-quartz-component="Darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="ダークモード"><title>ダークモード</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="ライトモード"><title>ライトモード</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div></div></aside><main class="center"><div class="page-header"><div class="popover-hint"></div></div><article class="popover-hint" data-quartz-plugin="content-page" data-quartz-component="ContentPage"><div class="markdown-preview-view markdown-rendered"><a class="crumb" href="../../wiki/playbook/">← 運用ナレッジ</a><h1 id="tc-と-htb-で宛先別に帯域を制御する">tc と HTB で宛先別に帯域を制御する</h1><nav class="jump" aria-label="記事内の目次"><a href="#1-優先順位をどこで決めるか">1. 優先順位をどこで決めるか</a><a href="#2-既存の-prio-1-を残して例外を追加する">2. 既存の prio 1 を残して例外を追加する</a><a href="#3-新設する場合の-htb-と-200-mbits">3. 新設する場合の HTB と 200 Mbit/s</a><a href="#4-起動時に復元する">4. 起動時に復元する</a><a href="#5-分類の確認と合成試験の結果">5. 分類の確認と合成試験の結果</a><a href="#footnotes">出典</a></nav><a class="md-source" href="../../md/wiki/playbook/tc-htb.md">Markdown 原文</a>
+<p><strong>同じ送信先に <code>/24</code> と <code>/32</code> が一致しても、u32 は自動で <code>/32</code> を優先しない。</strong> たとえば <code>192.0.2.42</code> だけを 200 Mbit/s に制限するなら、まずその宛先を専用のクラスに振り分ける。そこに届かない限り、専用クラスの <code>ceil</code> を下げても効かない。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<div class="tabular"><table>
+<thead>
+<tr class="header">
+<th>いまの設定</th>
+<th>選ぶ方法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>新しく組む、または優先度を振り直せる</td>
+<td><code>/32</code> を <code>pref 10</code>、<code>/24</code> を <code>pref 20</code> にする。第3節の例を使う</td>
+</tr>
+<tr class="even">
+<td><code>/24</code> がすでに <code>prio 1</code></td>
+<td>第2節で同じバケットの空き番号を調べ、より小さい <code>order</code> を指定する。<code>prio 0</code> は使わない</td>
+</tr>
+<tr class="odd">
+<td>親のフィルターですでに別の葉へ振り分けている</td>
+<td>親の分岐を見直す。子の <code>order</code> を小さくしても、その子まで届かない</td>
+</tr>
+</tbody>
+</table></div>
+<p>対象は Linux の送信側 HTB、IPv4、ソフトウェアの u32 で、通常の終端規則が有効な葉クラスを選ぶ場合。資料確認・合成試験は 2026-12-22。検証した版と限界は第5節に示す。</p>
+<h2 id="1-優先順位をどこで決めるか">1. 優先順位をどこで決めるか</h2>
+<p><code>tc</code> はカーネルの送信待ち行列を設定する。ここではインターフェースに HTB のキュー規律（qdisc）を置く。フィルターがパケットの行き先を選び、HTB が各クラスから送り出す量を調整する。受信量を直接制限する構成には使えない。<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<div class="tabular"><table>
+<thead>
+<tr class="header">
+<th>設定</th>
+<th>決めること</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>filter ... pref</code> または <code>prio</code></td>
+<td>どのフィルターを先に調べるか</td>
+<td>同じ取付先・チェーンの対象プロトコルで小さい順。両者は同じ指定</td>
+</tr>
+<tr class="even">
+<td><code>u32 order</code></td>
+<td>同じ u32 バケット内での照合順</td>
+<td>ノード番号の小さい順。別の表や親とは比較しない</td>
+</tr>
+<tr class="odd">
+<td><code>flowid 1:10</code></td>
+<td>一致時の行き先</td>
+<td><code>classid 1:10</code> のクラスを指す。番号の大小に優先度はない</td>
+</tr>
+<tr class="even">
+<td><code>class ... htb prio</code></td>
+<td>競合時にどのクラスを先に扱うか</td>
+<td>小さい値を優先する。宛先の照合順は変わらない</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>parent 1:</code> はルート qdisc、<code>parent 1:1</code> はその下のクラスを指す。<strong>親側の規則より子側の <code>order</code> が小さくてもよい。</strong> 親が内部クラスを選んだときだけ、そのクラスのフィルターへ進む。親が葉を選ぶとそこで分類が終わる。第3節の例ではルートから直接、葉へ送る。<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>既存のパケット優先度（<code>skb-&gt;priority</code>）でクラスを選んでいる場合や、<code>link</code> で別表に進む u32、再分類する action、ハードウェア処理がある場合は、単純な番号順だけでは決められない。先に実際の経路をたどる。</p>
+<h2 id="2-既存の-prio-1-を残して例外を追加する">2. 既存の prio 1 を残して例外を追加する</h2>
+<h3 id="21-先に読むもの">2.1 先に読むもの</h3>
+<p>作業者は、保存済みの設定スクリプト、起動定義、同じ時刻・ネットワーク名前空間の <code>tc</code> 出力を優先する。設定ファイルだけでは適用済みか分からない。不足する場合は、許可された環境で次を照会する。いずれも設定を変更しない。経路は送信元、ポリシールーティング、転送の有無で変わる。</p>
+<pre class="sh"><code>uname -r
+tc -V
+ip route get 192.0.2.42
+tc -s -d qdisc show dev dummy0
+tc -s -d class show dev dummy0
+tc -s -d filter show dev dummy0 parent 1:
+tc -s -d filter show dev dummy0 parent 1:1</code></pre>
+<p><code>dummy0</code> は隔離試験用の仮想デバイス。実際の出力先、root の種類・ハンドル、親子関係、既定クラス、全規則、起動時の設定元を照合する。別の管理ツールと競合する、復元手段がない、管理接続を失うおそれがある場合は変更を止める。以下の変更は作業者が承認済みの時間帯に、対象の名前空間で root または必要な <code>CAP_NET_ADMIN</code> を持つ権限で行う。</p>
+<h3 id="22-fh-と-order-を読み合わせる">2.2 fh と order を読み合わせる</h3>
+<p>次は表示を短くした例。既存の <code>/24</code> が <code>1:20</code> に入り、専用の葉 <code>1:10</code> はすでに存在し、その帯域も親の予算内に収まっているものとする。</p>
+<pre class="text"><code>filter protocol ip pref 1 u32 fh 800: ht divisor 1
+filter protocol ip pref 1 u32 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:20
+  match c0000200/ffffff00 at 16</code></pre>
+<p><code>c0000200</code> は 192.0.2.0、<code>ffffff00</code> は /24、<code>at 16</code> は IPv4 ヘッダー先頭から宛先までのバイト数。<code>fh 800::800</code> の末尾は十六進の <code>800</code> で、十進の <code>order 2048</code> と同じ。先頭の <code>800</code> は表の ID。自動採番の値を固定とみなさない。<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a><a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+<p>同じ <code>parent 1:</code>、<code>protocol ip</code>、<code>pref 1</code> の既定表（<code>divisor 1</code>、バケット 0）で、100 が空いていて、先行する他の規則にも遮られない場合だけ、次の1件を追加する。</p>
+<pre class="sh"><code>tc filter add dev dummy0 parent 1: protocol ip pref 1 u32 order 100 match ip dst 192.0.2.42/32 flowid 1:10
+tc -s -d filter show dev dummy0 parent 1:</code></pre>
+<p><code>fh 800::64 order 100</code> と <code>match c000022a/ffffffff at 16</code> が <code>/24</code> より前にあることを確認する。<code>800::100</code> は十進の 256。追加時は <code>order</code> と <code>handle</code> の片方だけを使う。既存が <code>order 1</code> なら、それより小さい正の番号はない。確認した UEK ではフィルター新規追加時の <code>prio 0</code> は自動割当で、<code>order 0</code> も先頭指定にならない。空きがなければ変更枠を取り、優先度を振り直す。<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a><a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a><a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a></p>
+<p><strong>恒久化も同じ設定元で行う。</strong> 既存の <code>/24</code> と専用クラスの作成後に例外を加え、再起動後にも順序を照合する。第3節の新設スクリプトを追加で流すと root が競合する。</p>
+<h3 id="23-例外だけを戻す">2.3 例外だけを戻す</h3>
+<p>起動定義から追加行を取り除く。現在の表示で <code>pref</code>、表、バケット、完全な <code>fh</code>、宛先、<code>flowid</code> が追加した規則と今も一致すると確認できた場合だけ、次のように削除する。下のハンドルはこの例専用。特定できないときは削除しない。</p>
+<pre class="sh"><code>tc filter del dev dummy0 parent 1: protocol ip pref 1 handle 800::64 u32
+tc filter show dev dummy0 parent 1:</code></pre>
+<p><code>/24</code> が残り、次の .42 宛ての送信が <code>1:20</code> に戻ることを確認する。ハンドルを省いた一括削除や root の削除は、他の宛先まで巻き込む。</p>
+<h2 id="3-新設する場合の-htb-と-200-mbits">3. 新設する場合の HTB と 200 Mbit/s</h2>
+<p>次は<strong>専用の検証用インターフェースに最初から作る例</strong>。第2節の既存構成とは別の選択肢である。親を 500 Mbit/s と仮定する。親に収まるように子の <code>rate</code> を 200 + 200 + 100 に配分した。<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a></p>
+<div class="tabular"><table>
+<thead>
+<tr class="header">
+<th>葉</th>
+<th>対象</th>
+<th style="text-align: right;">rate</th>
+<th style="text-align: right;">ceil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>1:10</code></td>
+<td>192.0.2.42 専用</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td><code>1:20</code></td>
+<td>192.0.2.0/24 の残り全体</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="odd">
+<td><code>1:30</code></td>
+<td>未一致の通信全体</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table></div>
+<p>単位は Mbit/s。<code>rate</code> は親の帯域から確保する配分、<code>ceil</code> は余剰を借りた場合の上限。専用クラス全体の上限を 200 Mbit/s にする指定は <strong><code>rate 200mbit ceil 200mbit</code></strong>。<code>200Mbit</code> も同じ意味で、毎秒 25 MB 相当。バイト毎秒を表す <code>200mbps</code> と区別する。瞬間的なバースト、ヘッダー、下流の混雑があるため、アプリの転送速度が常時この値になるわけではない。<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a></p>
+<p><code>/usr/local/sbin/tc-dummy0</code> として保存する例を示す。起動時に root で読むファイルと親ディレクトリは管理者だけが変更できるようにする。事前に経路と既存設定を照合し、HTB・u32 が利用でき、他に管理者の設定がない状態で使う。</p>
+<pre class="sh"><code>#!/bin/sh
+set -eu
+PATH=/usr/sbin:/sbin:/usr/bin:/bin
+export PATH
+dev=dummy0
+ip link show dev &quot;$dev&quot; &gt;/dev/null
+tc qdisc add dev &quot;$dev&quot; root handle 1: htb default 30 r2q 500
+tc class add dev &quot;$dev&quot; parent 1: classid 1:1 htb rate 500mbit ceil 500mbit
+tc class add dev &quot;$dev&quot; parent 1:1 classid 1:10 htb rate 200mbit ceil 200mbit
+tc class add dev &quot;$dev&quot; parent 1:1 classid 1:20 htb rate 200mbit ceil 300mbit
+tc class add dev &quot;$dev&quot; parent 1:1 classid 1:30 htb rate 100mbit ceil 500mbit
+tc filter add dev &quot;$dev&quot; parent 1: protocol ip pref 10 u32 match ip dst 192.0.2.42/32 flowid 1:10
+tc filter add dev &quot;$dev&quot; parent 1: protocol ip pref 20 u32 match ip dst 192.0.2.0/24 flowid 1:20</code></pre>
+<p><code>default 30</code> は未一致を葉 <code>1:30</code> へ渡す。IPv6 などもこの既定クラスの影響を受ける。既定の葉がないと直接送信に回り得る。<code>r2q 500</code> は例の速度に合わせて1巡の送信量（quantum）を調整する値で、200 Mbit/s の葉なら 25,000,000 ÷ 500 = 50,000 バイトが目安。照合順とは独立している。<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a><a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></p>
+<p><strong>途中失敗で自動的には元に戻らない。</strong> この例は既存 root を消さず、同じ設定の再実行では <code>add</code> の失敗で停止する。作成途中は未分類の通信が生じ得る。通信開始前か保守時間内に実行し、失敗時は残った階層を照合して第4節の手順で戻す。</p>
+<h2 id="4-起動時に復元する">4. 起動時に復元する</h2>
+<p>カーネルに設定した状態は再起動後に作り直す。次のどちらか一方を選ぶ。対象デバイス自体は別途、起動時に先に作成されることが条件。適用までの通信も制限したい場合は送信サービスの起動順と失敗時の停止条件も設計する。</p>
+<h3 id="41-rclocal-を使う場合">4.1 rc.local を使う場合</h3>
+<p>Oracle Linux 6 の手順では <code>/etc/rc.local</code> に起動時の処理を追加できる。リンク先、既存の処理、実行権限を確認し、末尾に <code>exit 0</code> があるならその手前に以下を入れる。スクリプト全体の再実行は他の起動処理も呼び出すので避ける。<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></p>
+<pre class="sh"><code>/bin/sh /usr/local/sbin/tc-dummy0 || logger -t tc-dummy0 &quot;HTB setup failed&quot;</code></pre>
+<p>失敗をシステムログへ残す例で、後続の <code>logger</code> が成功すると行全体も成功し得る。ログと実設定を照合する。systemd の互換機能を使う場合はディストリビューション所定のパス、実行ビット、<code>rc-local.service</code> を確認する。<code>network.target</code> の後でも対象デバイスの準備完了は保証されない。<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></p>
+<h3 id="42-systemd-のサービスファイルを使う場合">4.2 systemd のサービスファイルを使う場合</h3>
+<p>起動結果を個別に追いたい場合は、<code>/etc/systemd/system/tc-dummy0.service</code> を用意する。Oracle Linux 7 などでの構成例。<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a><a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></p>
+<pre class="ini"><code>[Unit]
+Description=Apply HTB to dummy0 at boot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /usr/local/sbin/tc-dummy0
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<p><code>network-online.target</code> が何を待つかはネットワーク管理サービスと待機設定に依存する。特定のデバイスを保証する仕組みではない。名前が存在しないとスクリプトは失敗する。起動後のデバイス再作成も検出しない。<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></p>
+<p>次はまだ手動適用していない初回用。管理者が起動し、第5節の照合に成功してから自動起動を有効にする。</p>
+<pre class="sh"><code>systemctl daemon-reload
+systemctl start tc-dummy0.service
+systemctl status tc-dummy0.service
+journalctl -b -u tc-dummy0.service</code></pre>
+<pre class="sh"><code>systemctl enable tc-dummy0.service
+systemctl is-enabled tc-dummy0.service</code></pre>
+<p><code>active (exited)</code> が示すのは起動処理の成功。現在も設定が残っているかは <code>tc</code> で調べる。手動で適用済みなら同じ設定を重ねて開始しない。次回の計画再起動後にサービス、ログ、階層、振り分けを再確認する。</p>
+<h3 id="43-新設を取り消す場合">4.3 新設を取り消す場合</h3>
+<p><code>rc.local</code> の追加行を戻すか、専用 unit なら <code>systemctl disable tc-dummy0.service</code> と <code>systemctl stop tc-dummy0.service</code> を行う。この例は <code>ExecStop</code> を定義していないので停止しても qdisc は残る。<code>restart</code> での上書きもできない。<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></p>
+<p><strong>第3節で作成した専用の root 全体を破棄できるときだけ</strong>、対象と所有者を再照合して <code>tc qdisc del dev dummy0 root</code> を使う。配下のクラス・規則・滞留パケットも失われ、帯域制限が外れる。既存構成の復旧には変更前の管理定義を使う。単に削除しても以前の独自設定は復元されない。最後に第2節の照会を繰り返す。</p>
+<h2 id="5-分類の確認と合成試験の結果">5. 分類の確認と合成試験の結果</h2>
+<p>比較するのは送信前後の <code>tc -s class show dev dummy0</code> にある<strong>葉ごとの Sent の差分</strong>。親の集計も増えるので二重に足さない。静かな検証環境で宛先を1つずつ変える。既存資料が累積値1回分だけなら、特定の宛先がどこへ入ったかは確定できない。</p>
+<div class="tabular"><table>
+<thead>
+<tr class="header">
+<th>条件</th>
+<th>送信先</th>
+<th>増えた葉と差分</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第3節の pref 10・20</td>
+<td>192.0.2.42</td>
+<td><code>1:10</code> に 98 B</td>
+</tr>
+<tr class="even">
+<td>同上</td>
+<td>192.0.2.43</td>
+<td><code>1:20</code> に 98 B</td>
+</tr>
+<tr class="odd">
+<td>同上</td>
+<td>198.51.100.2</td>
+<td><code>1:30</code> に 98 B</td>
+</tr>
+<tr class="even">
+<td>同一 pref 1、/24 が 2048、/32 が 3000</td>
+<td>192.0.2.42</td>
+<td><code>1:20</code> に 98 B</td>
+</tr>
+<tr class="odd">
+<td>/32 だけを order 100 で作り直す</td>
+<td>192.0.2.42</td>
+<td><code>1:10</code> に 98 B</td>
+</tr>
+<tr class="even">
+<td>同上</td>
+<td>192.0.2.43</td>
+<td><code>1:20</code> に 98 B</td>
+</tr>
+<tr class="odd">
+<td>/32 だけを削除</td>
+<td>192.0.2.42</td>
+<td><code>1:20</code> に 98 B</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>実測条件</strong>　2026-12-22、QEMU 7.2.22、外部 NIC なし。Oracle の公開 <code>kernel-uek</code> x86_64 RPM から各カーネルと対応する dummy・sch_htb・cls_u32 モジュールを使用した。両 RPM の署名を Oracle 公開鍵と照合した。<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a><a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a><a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a></p>
+<ul>
+<li><code>4.1.12-94.8.4.el6uek.x86_64</code></li>
+<li><code>4.1.12-124.42.4.el7uek.x86_64</code></li>
+</ul>
+<p>両方とも最小の初期 RAM ディスク上で同じ iproute2 6.1.0 を使用。dummy0 に 198.51.100.1/24 を置き、192.0.2.0/24 への経路も dummy0 へ向けた。各構成の初回は新設直後の対象葉を 0 B として比較した。各回 ICMP Echo Request を1個送信し、応答の有無は判定に使わなかった。表の結果は両版で共通。別の通信で既定クラスに 70 B が記録された回もあり、総量だけで誤分類と判断できない。</p>
+<p><strong>確認できたのは分類と例外の解除まで。</strong> 200 Mbit/s の持続負荷、物理回線、旧 OS 付属版の tc、rc.local と systemd による再起動時の復元は未実測。帯域上限を評価する場合は、許可された隔離環境で十分な送信需要がある区間を選び、対象葉の増加バイト数 × 8 ÷ 経過秒数を比較する。送信需要が小さいだけでも上限を下回る。</p>
+<p>期待と違う場合は、送信経路、先に一致した規則、選ばれた葉、既定クラスの順で調べる。記録には時刻、カーネルと tc の版、取付先、pref・fh・order・flowid、葉の前後差、再起動後の結果と未確認点を残す。</p>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<h2>出典</h2>
+<ol>
+<li id="fn1"><p><a href="https://man7.org/linux/man-pages/man8/tc-u32.8.html">tc-u32(8) ｜ HANDLE・order・EXAMPLES</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/sch_htb.c#L206-L267">Oracle UEK ｜ sch_htb.c の htb_classify</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://man7.org/linux/man-pages/man8/tc.8.html">tc(8) ｜ PARAMETERS・TC COMMANDS</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://man7.org/linux/man-pages/man8/tc-htb.8.html">tc-htb(8) ｜ CLASSIFICATION・QDISC・CLASSES</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://github.com/iproute2/iproute2/blob/v6.15.0/tc/tc_filter.c#L141-L148">iproute2 v6.15.0 ｜ tc_filter.c の preference と priority</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/cls_api.c#L158-L226">Oracle UEK v4.1.12-124.42.4 ｜ cls_api.c の優先度と自動採番</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/sch_api.c#L1820-L1842">Oracle UEK ｜ sch_api.c の tc_classify_compat</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/cls_u32.c">Oracle UEK ｜ cls_u32.c の u32_classify・gen_new_kid・ノード挿入</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/sch_htb.c#L206-L267">Oracle UEK ｜ sch_htb.c の htb_classify</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><a href="https://man7.org/linux/man-pages/man8/tc-u32.8.html">tc-u32(8) ｜ HANDLE・order・EXAMPLES</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://github.com/iproute2/iproute2/blob/v6.15.0/tc/f_u32.c#L1206-L1213">iproute2 v6.15.0 ｜ f_u32.c の order と handle</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/cls_api.c#L158-L226">Oracle UEK v4.1.12-124.42.4 ｜ cls_api.c の優先度と自動採番</a><a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/cls_u32.c">Oracle UEK ｜ cls_u32.c の u32_classify・gen_new_kid・ノード挿入</a><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://github.com/iproute2/iproute2/blob/v6.15.0/tc/f_u32.c#L1206-L1213">iproute2 v6.15.0 ｜ f_u32.c の order と handle</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><a href="https://man7.org/linux/man-pages/man8/tc-htb.8.html">tc-htb(8) ｜ CLASSIFICATION・QDISC・CLASSES</a><a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><a href="https://man7.org/linux/man-pages/man8/tc.8.html">tc(8) ｜ PARAMETERS・TC COMMANDS</a><a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><a href="https://github.com/oracle/linux-uek/blob/410cb03b4231163e79069df54459e98a71b3585c/net/sched/sch_htb.c#L206-L267">Oracle UEK ｜ sch_htb.c の htb_classify</a><a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><a href="https://man7.org/linux/man-pages/man8/tc-htb.8.html">tc-htb(8) ｜ CLASSIFICATION・QDISC・CLASSES</a><a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn19"><p><a href="https://docs.oracle.com/en/operating-systems/oracle-linux/6/admin/ol_svcscripts.html">Oracle Linux 6 ｜ About Service Scripts</a><a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn20"><p><a href="https://man7.org/linux/man-pages/man8/systemd-rc-local-generator.8.html">systemd-rc-local-generator(8) ｜ DESCRIPTION</a><a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn21"><p><a href="https://docs.oracle.com/en/operating-systems/oracle-linux/7/osmanage/osmanage-WorkingWithSystemServices.html">Oracle Linux 7 ｜ Working With System Services</a><a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn22"><p><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">systemd.service ｜ Type・RemainAfterExit・ExecStop</a><a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn23"><p><a href="https://systemd.io/NETWORK_ONLINE/">systemd ｜ Network Configuration Synchronization Points</a><a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn24"><p><a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html">systemd.service ｜ Type・RemainAfterExit・ExecStop</a><a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn25"><p><a href="https://yum.oracle.com/repo/OracleLinux/OL6/UEKR4/archive/x86_64/index.html">Oracle Linux 6 UEKR4 Archive ｜ x86_64</a><a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn26"><p><a href="https://yum.oracle.com/repo/OracleLinux/OL7/UEKR4/archive/x86_64/index.html">Oracle Linux 7 UEKR4 Archive ｜ x86_64</a><a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn27"><p><a href="https://linux.oracle.com/security/gpg/">Oracle ｜ Release GPG Signing Keys</a><a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+</div></article><hr/><div class="page-footer"></div></main><aside class="right sidebar" data-sidebar-mode="fit"><div class="backlinks" data-quartz-plugin="backlinks" data-quartz-component="Backlinks"><h3>バックリンク</h3><ul id="backlinks-list-0" class="overflow"><li><a href="../../" class="internal">PIKB</a></li><li class="overflow-end"></li></ul></div></aside></div></div></body><script src="../../postscript-0f730304.js" type="module" data-persist="true"></script></html>
