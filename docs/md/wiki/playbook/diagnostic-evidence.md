@@ -25,6 +25,14 @@ sources:
   resource: https://docs.oracle.com/en/operating-systems/oracle-linux/7/monitoring/monitoring-WorkingWiththesosreportCommand.html
 - id: sosrh
   resource: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/generating_sos_reports_for_technical_support/generating-an-sos-report-for-technical-support_generating-sos-reports-for-technical-support
+- id: bash
+  resource: https://www.gnu.org/software/bash/manual/bash.pdf
+- id: tar
+  resource: https://www.gnu.org/software/tar/manual/tar.pdf
+- id: grep
+  resource: https://www.gnu.org/software/grep/manual/grep.pdf
+- id: awk
+  resource: https://www.gnu.org/software/gawk/manual/gawk.pdf
 generated:
   by: tool:pikb-r1-ai
   at: '2026-12-20T13:50:39Z'
@@ -61,20 +69,70 @@ flowchart TD
 
 許可された解析場所で人が操作する。次は既存の信頼できる tar をディスクへ展開せず、候補の名前だけ絞る例。圧縮解除に CPU と I/O を使う。取り扱いが不明なアーカイブ、破損、異常なサイズ、重複名があれば中止する。
 
-```sh
+信頼できる通常のテキストを、対話用 Bash、GNU tar、GNU grep、awk で読む。次の例は段階ごとに人が確認し、停止条件があれば後続の操作を行わない。括弧内では `set +e` を使い、パイプライン直後の `PIPESTATUS` で両方の終了値を保存する。警告、終了値の表示欠落、想定外の形式や失敗があれば、表示済みの部分出力を破棄し、判定を保留する。[^bash][^tar][^grep]
+
+### 候補を探す
+
+```bash
 A=./sosreport.tar.xz
-tar -tf "$A" | grep -Ei 'uname|release|installed-rpms|mount_-l|ksplice-view|effective_kernel|sosreport|os-info'
 ```
 
-一覧から同じルートの通常ファイルを選び、`F` を置き換える。`tar -tvf` の先頭が `-` であることを確認する。リンクや別のアーカイブをそのままテキストとして読まない。
+```bash
+(
+  set +e
+  tar -tf "$A" | grep -Ei 'uname|release|installed-rpms|mount_-l|ksplice-view|effective_kernel|sosreport|os-info|imageinfo'
+  rc=("${PIPESTATUS[@]}")
+  printf '\ntar=%s grep=%s\n' "${rc[0]}" "${rc[1]}"
+  if (( rc[0] != 0 || rc[1] >= 2 )); then
+    printf '%s\n' '判定保留。部分出力を使わない' >&2
+    exit 2
+  fi
+)
+```
 
-```sh
+tar が 0、grep が 0 のときだけ候補を調べる。tar が 0 で grep が 1 なら検索した名前に一致なし。tar が非ゼロ、または grep が 2 以上なら失敗。両方の診断を確認する。
+
+一覧の grep は候補の絞り込みに使う。一致なしだけで未収録とは決めない。警告も失敗もない全件一覧（`tar -tf "$A"` の直後に `echo "$?"` で 0 を確認）で対象がなければ、このアーカイブには未収録と記録する。指定名での読み取り失敗だけなら原因は未確定。
+
+### 一つの通常ファイルを選ぶ
+
+同じ採取ルートにある `uname -a` の実名に `F` を置き換える。以下では、同じアーカイブを変更せず、メタデータ確認と内容抽出の両方で GNU tar の `--no-recursion` を名前より前に置く。`F` の下にある別名（例 `F/extra`）の内容を混ぜないためである。既定の名前照合を変える設定（`TAR_OPTIONS` など）がある場合や、解析端末の `tar --help` でこのオプションを確認できない場合は進めない。
+
+```bash
 F=sosreport-example/sos_commands/kernel/uname_-a
-tar -tvf "$A" -- "$F"
-tar -xOf "$A" -- "$F" | awk '$1=="Linux"{print $3}'
+meta_rc=0
+tar --no-recursion -tvf "$A" -- "$F" || meta_rc=$?
+printf 'tar=%s\n' "$meta_rc"
 ```
 
-2行目はメタデータを表示する。3行目は標準出力に取り出してリリース欄だけ表示する。抽出失敗と「記録なし」を分ける。解析端末で実行した `uname` は採取元の証拠に使えない。
+**件数は `tar -tvf` のメンバー行だけを数える。** 末尾の `tar=…` は件数から除き、終了値を必ず別に確認する。正常例はメンバー1行と `tar=0` の計2行。同名重複の例はメンバー2行と `tar=0` の計3行で、終了値が 0 でも先へ進まない。
+
+tar の終了値が 0 で警告がなく、メンバーが **1件だけ** の場合に、その名前が `F` と完全一致し、先頭が `-` の通常ファイルで、サイズが 0 より大きく妥当なことを確認してから抽出する。終了表示の欠落・非ゼロ終了・警告・一覧の欠損や書式異常があれば、部分出力を使わず停止する。対象の欠落・重複・リンク・空ファイル・想定外の階層・由来不明の再梱包でも判定を保留する。
+
+### 採取元のカーネルリリースを読む
+
+```bash
+(
+  set +e
+  tar --no-recursion -xOf "$A" -- "$F" | awk '$1=="Linux" && NF>=3 {print $3; n++} END {printf "rows=%d matches=%d\n",NR,n+0}'
+  rc=("${PIPESTATUS[@]}")
+  printf '\ntar=%s awk=%s\n' "${rc[0]}" "${rc[1]}"
+  if (( rc[0] != 0 || rc[1] != 0 )); then
+    printf '%s\n' '判定保留。部分出力を使わない' >&2
+    exit 2
+  fi
+)
+```
+
+tar と awk が共に 0 の場合だけ行数を読む。どちらかが非ゼロなら部分出力を破棄する。awk は該当行がなくても正常終了し得る。[^awk]
+
+`rows` は空行を含む入力の総行数、`matches` は第1欄が `Linux` で3欄以上ある行の数。表示された第3欄と件数だけで起動版を決めない。
+
+- `rows=1 matches=1` のときだけ、同じ採取資料の同じ `F` の原行を許可された範囲で照合する。採取コマンドが `uname -a` で、原行にリリース以降のカーネルのビルド情報やマシンの種類などが続き、通常の Linux の出力と確認できた場合だけ、第3欄を採取時点の起動版候補とする。
+- `Linux host ONLY` のように3欄しかない行も `rows=1 matches=1` になる。書式が不十分な場合や原行を確認できない場合は、表示内容が妥当そうでも保留する。
+- 正常な1行に非該当行や空行が1行加わると `rows=2 matches=1` になる。総行数と一致数のどちらかが 1 以外の場合や、件数表示が欠けた場合も保留する。`matches=0` は条件に合う行なし。未導入や未収録の根拠には使えない。
+
+解析端末で実行した `uname` は採取元の証拠に使えない。
 
 ### Oracle Linux での収録例
 
@@ -130,3 +188,7 @@ sundiag は対象別に収集する。AHF では SOS は独立した選択肢で
 [^back]: [Red Hat ｜ Security Backporting Practice](https://access.redhat.com/security/updates/backporting)
 [^sos]: [Oracle Linux 7 ｜ Working With the sosreport Command](https://docs.oracle.com/en/operating-systems/oracle-linux/7/monitoring/monitoring-WorkingWiththesosreportCommand.html)
 [^sosrh]: [Red Hat Enterprise Linux 8 ｜ Generating an sos report](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/8/html/generating_sos_reports_for_technical_support/generating-an-sos-report-for-technical-support_generating-sos-reports-for-technical-support)
+[^bash]: [GNU Bash ｜ PIPESTATUS](https://www.gnu.org/software/bash/manual/bash.pdf)
+[^tar]: [GNU tar ｜ 名前の照合と再帰](https://www.gnu.org/software/tar/manual/tar.pdf)
+[^grep]: [GNU grep ｜ 終了値](https://www.gnu.org/software/grep/manual/grep.pdf)
+[^awk]: [GNU awk ｜ 終了値](https://www.gnu.org/software/gawk/manual/gawk.pdf)
