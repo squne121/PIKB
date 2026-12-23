@@ -30,7 +30,7 @@
       if (!match) throw Error()
       const article = new DOMParser().parseFromString(match[0],"text/html").querySelector("article .markdown-preview-view")
       if (!article || !article.querySelector("h1") || article.querySelector("script,iframe,form,object,embed,style,link,img,base")) throw Error()
-      article.querySelectorAll(".crumb,.jump,.md-source,h1,a[role=anchor],.heading-alias").forEach(el=>el.remove())
+      article.querySelectorAll(".crumb,.jump,.reader-tools,.md-source,h1,a[role=anchor],.heading-alias").forEach(el=>el.remove())
       const ids = new Map()
       for (const el of article.querySelectorAll("[id]")){
         ids.set(el.id,"supplement-"+el.id)

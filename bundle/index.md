@@ -10,7 +10,7 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 ## 最新の更新
 
 - 2026-12-22 ｜ 運用ナレッジ ｜ [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md)
-- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md)
+- 2026-12-22 ｜ 脆弱性調査 ｜ [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md)
