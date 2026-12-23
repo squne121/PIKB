@@ -9,15 +9,16 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-23 ｜ 運用ナレッジ ｜ [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md)
+- 2026-12-23 ｜ 脆弱性調査 ｜ [CVE-2026-129892 Perl の証明書照合用リストを更新するときの影響判定](wiki/reference/cve-2026-129892.md)
 - 2026-12-23 ｜ 運用ナレッジ ｜ [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md)
+- 2026-12-23 ｜ 運用ナレッジ ｜ [OpenCode の会話を振り返り、次の依頼と回答を改善する](wiki/playbook/opencode-retrospective.md)
 - 2026-12-22 ｜ 脆弱性調査 ｜ [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md)
 - 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
-- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md)
-- 2026-12-21 ｜ 脆弱性調査 ｜ [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md)
-- 2026-12-21 ｜ 運用ナレッジ ｜ [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md)
 
 ## 脆弱性調査
 
+- [CVE-2026-129892 Perl の証明書照合用リストを更新するときの影響判定](wiki/reference/cve-2026-129892.md) — Perl のリスト更新でコードが混入する条件を、データの格納方式、配布元の修正、更新先と読み込み先から判断する。過去の改変も別に確認する。
 - [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](wiki/reference/cve-2026-5121.md) — PID が分からないときの調査順序、同梱版の確認、採取済み SOS・sundiag の読み方を Oracle Linux 6・7 で比較する。
 - [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md) — DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
 - [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md) — 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
@@ -29,10 +30,11 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 運用ナレッジ
 
+- [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md) — OL6.9 の tc で /24 より /32 を優先する。帯域を測らずに別の宛先を含むフィルターの照合順を確認する方法、一時設定、rc.local への直書きと再起動後の実測を示す。
+- [OpenCode の会話を振り返り、次の依頼と回答を改善する](wiki/playbook/opencode-retrospective.md) — 手戻りが起きた発言とツール結果を照合する。今の会話、過去の1件、複数回を分け、改善を次の依頼で確かめる。
 - [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md) — OpenCode 2.5.1 の更新確認とモデル一覧の自動取得を個別に管理する。設定ファイル、起動方法、権限、配布前の確認手順。
 - [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
-- [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
 - [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md) — インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
 - [SOS と sundiag から必要な証拠を探す](wiki/playbook/diagnostic-evidence.md) — 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
