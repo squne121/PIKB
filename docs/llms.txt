@@ -13,14 +13,14 @@
 - [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](md/wiki/reference/cve-2026-143223.md): AF_UNIX の回収処理で起こる通信障害。標準の64ビット RHEL で条件外となる理由を示す。
 - [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](md/wiki/reference/cve-2026-146027.md): 64ビットカーネルの互換処理で保護が外れ得る。XFRM 設定とアプリの動作を確認する。
 - [CVE-2026-146172 32ビット環境での XFS 処理停止](md/wiki/reference/cve-2026-146172.md): 原文で確認する成立条件と影響。実機、Ksplice Uptrack、SOS、診断資料の読み方。
-- [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](md/wiki/reference/cve-2026-157866.md): Oracle ILOM の第三者ライセンスと Console Plus の通信仕様を比較し、VNC の画面変換を担う製品と未修正の処理を切り分ける。
+- [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](md/wiki/reference/cve-2026-157866.md): 画面共有ライブラリ LibVNCServer の未修正の画像変換処理に接続相手の矛盾した指定が届くと、送信側の情報漏えい、停止、コード実行につながり得る。
 
 ## 運用ナレッジ
 
 - [tc と HTB で宛先別に帯域を制御する](md/wiki/playbook/tc-htb.md): OL6.9 の tc で /24 より /32 を優先する。帯域を測らずに別の宛先を含むフィルターの照合順を確認する方法、一時設定、rc.local への直書きと再起動後の実測を示す。
 - [SOS と sundiag から必要な証拠を探す](md/wiki/playbook/diagnostic-evidence.md): 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 - [ExaWatcher を脆弱性調査に活用する](md/wiki/playbook/exawatcher-vulnerability.md): CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
-- [人と AI が同じ根拠をたどれる記事を書く](md/wiki/playbook/knowledge-writing.md): 考え方・作業手順・分析を分ける。フロー図、判定例と反例を含む運用記事と CVE 記事の型。
+- [人と AI が同じ根拠をたどれる記事を書く](md/wiki/playbook/knowledge-writing.md): 初めて読む人が対象ソフトの役割、攻撃成立条件、影響を順に理解し、手元の資料から判定できるように書く。CVE 記事の9項目と運用記事の型、再鑑の方法を示す。
 - [RHEL・Oracle Linux のフォレンジック調査](md/wiki/playbook/linux-forensics.md): 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
 - [OpenCode で公開 CVE 記事の根拠を照合する](md/wiki/playbook/opencode-cve-review.md): ツールを使わず、提示された公開本文の主張と引用を照合する。
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](md/wiki/playbook/opencode-install.md): 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
