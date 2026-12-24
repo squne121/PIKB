@@ -9,15 +9,16 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 
 ## 最新の更新
 
+- 2026-12-24 ｜ 脆弱性調査 ｜ [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](wiki/reference/cve-2026-157866.md)
 - 2026-12-24 ｜ 運用ナレッジ ｜ [OpenCode のセッション履歴から手戻りを減らす](wiki/playbook/opencode-retrospective.md)
 - 2026-12-24 ｜ 運用ナレッジ ｜ [人と AI が同じ根拠をたどれる記事を書く](wiki/playbook/knowledge-writing.md)
 - 2026-12-24 ｜ 運用ナレッジ ｜ [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md)
 - 2026-12-24 ｜ 運用ナレッジ ｜ [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md)
 - 2026-12-24 ｜ 運用ナレッジ ｜ [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md)
-- 2026-12-24 ｜ 脆弱性調査 ｜ [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md)
 
 ## 脆弱性調査
 
+- [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](wiki/reference/cve-2026-157866.md) — Oracle ILOM の第三者ライセンスと Console Plus の通信仕様を比較し、VNC の画面変換を担う製品と未修正の処理を切り分ける。
 - [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](wiki/reference/cve-2023-50387.md) — DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
 - [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](wiki/reference/cve-2023-50868.md) — 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
 - [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](wiki/reference/cve-2026-116373.md) — SSL を受け付けるプロセスと接続経路を特定し、検査停止がメール配送にどう影響するかを判断する。

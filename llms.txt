@@ -13,6 +13,7 @@
 - [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](bundle/wiki/reference/cve-2026-143223.md): AF_UNIX の回収処理で起こる通信障害。標準の64ビット RHEL で条件外となる理由を示す。
 - [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](bundle/wiki/reference/cve-2026-146027.md): 64ビットカーネルの互換処理で保護が外れ得る。XFRM 設定とアプリの動作を確認する。
 - [CVE-2026-146172 32ビット環境での XFS 処理停止](bundle/wiki/reference/cve-2026-146172.md): 原文で確認する成立条件と影響。実機、Ksplice Uptrack、SOS、診断資料の読み方。
+- [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](bundle/wiki/reference/cve-2026-157866.md): Oracle ILOM の第三者ライセンスと Console Plus の通信仕様を比較し、VNC の画面変換を担う製品と未修正の処理を切り分ける。
 
 ## 運用ナレッジ
 
