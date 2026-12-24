@@ -17,7 +17,7 @@
 <li><strong>要点と図</strong>　最初に結論、例外、対象版と日付を書く。並行作業や判断の分岐は Mermaid で図示し、図が表示されない場合にも同じ順序を本文でたどれるようにする。</li>
 <li><strong>考え方</strong>　何を観測できるか、何は分からないか。例えば接続の定期観測と、接続開始イベントの記録の違いを説明する。</li>
 <li><strong>作業手順</strong>　実施者、許可、負荷、出力制約、既存資料の場所、必要最小限の操作、中止条件を書く。保全や変更の判断は人が行う。</li>
-<li><strong>分析</strong>　架空の出力と実測を区別し、読む列、単位、照合キー、時刻、判断例、反例、欠落時の扱いを順に示す。表示例にはカーネルとツールのどちらに依存するかを添える。</li>
+<li><strong>分析</strong>　読む列、単位、照合キー、時刻、判断例、反例、欠落時の扱いを順に示す。実際の出力を引用するときは取得条件と、カーネルとツールのどちらに依存するかを添える。</li>
 <li><strong>報告</strong>　根拠があること、まだ言えないこと、結論を変える証拠を示す。例は <a href="./exawatcher-vulnerability" class="internal internal-link alias" data-slug="wiki/playbook/exawatcher-vulnerability">ExaWatcher の通信記録</a> を参照。</li>
 </ol>
 <h3 id="22-cve-別記事の型">2.2 CVE 別記事の型<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-cve-別記事の型" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
@@ -39,7 +39,7 @@
 <p>OKF v0.3 の Markdown と YAML を原本にする。<code>type</code>、<code>title</code>、<code>description</code>、<code>tags</code>、<code>sources</code>、<code>generated</code> などの欄と、PIKB 独自の <code>x-pikb-id</code>、<code>x-pikb-target</code>、<code>x-pikb-checked</code>、<code>x-pikb-evidence</code> を区別する。仕様全体で必須の項目と、自分の公開手順で必須にする項目は別に決める。<sup><a href="#user-content-fn-okf" id="user-content-fnref-okf" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Open Knowledge Format ｜ SPEC.md" aria-label="出典｜Open Knowledge Format ｜ SPEC.md">1</a></sup></p>
 <ul>
 <li>要約には単独で読んでも条件が落ちない文を書く。「非該当」だけで終えず「稼働カーネルが64ビットなら、この32ビット演算の条件外」とする。</li>
-<li>原文、解釈、合成例、実測を混ぜない。本文の脚注と <code>sources</code> の ID を一致させる。生成時刻、資料確認日、検証日を使い分ける。</li>
+<li><strong>合成試験を証跡として扱わない。</strong> 自作のログ・回答・模擬応答や、それを採点した件数を、製品の挙動や効果の根拠に使わない。説明例は仮定を明示し、観測結果から分ける。本文の脚注と <code>sources</code> の ID を一致させる。生成時刻、資料確認日、検証日を使い分ける。</li>
 <li>GitHub では全文、Web では結論・警告を常時表示し、長い補助手順だけ折りたたむ。AI 向けには同じ Markdown へのリンクを <code>llms.txt</code> に載せる。これは発見を助ける提案で、モデルへの自動取り込みを保証しない。<sup><a href="#user-content-fn-llms" id="user-content-fnref-llms" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜llms.txt ｜ 公開提案とリンクの推奨形式" aria-label="出典｜llms.txt ｜ 公開提案とリンクの推奨形式">2</a></sup></li>
 </ul>
 <h2 id="4-確認記事から同じ判定に到達できるか"><span id="4-確認-記事から同じ判定に到達できるか" class="heading-alias"></span>4. 確認　記事から同じ判定に到達できるか<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-確認記事から同じ判定に到達できるか" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
@@ -47,7 +47,7 @@
 <h3 id="41-公開前と公開後">4.1 公開前と公開後<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-公開前と公開後" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
 <ol>
 <li>公開資料だけで同じ説明が成立するか確認する。個別環境の識別子、ログ、機器と版の組み合わせ、非公開資料を除く。</li>
-<li>引用とリンクを原文に戻って確認する。コマンドは目的・副作用・権限を読み、合成資料で試せる箇所を試す。実施していない検証や承認を書かない。</li>
+<li>引用とリンクを原文に戻って確認する。版と条件が一致する一次資料、配布物、実行時の原記録までたどる。AI の評価で業務を模した問いを作る場合も、正解は外部資料から定め、対象の実行系で得た回答だけを採点する。失敗・未完了を含め、検証した範囲と未確認の範囲を明示する。</li>
 <li>明示的に承認された記事だけを選択し、GitHub 本文、Web、検索索引、AI 用目次の全てを検査する。削除した記事は被リンクと索引も確認する。</li>
 <li>公開後は第三者の視点で同じ結論と留保を読み取れるか試す。配布元の判定や修正が変われば、同じ記事を再評価する。</li>
 </ol>

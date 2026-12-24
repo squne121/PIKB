@@ -39,7 +39,7 @@ sources:
   resource: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/setlocal
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-21T03:28:12Z'
+  at: '2026-12-24T00:38:10Z'
 x-pikb-id: PIKB-OC-0002
 x-pikb-target: Windows 版 OpenCode 2.5.1 / CLI・TUI
 x-pikb-checked: '2026-12-21'
@@ -134,9 +134,9 @@ exit /b %errorlevel%
 
 #### 観測例と限界
 
-**Windows Server 2022 の既存試験**　2.5.1 の模擬 CLI 試験で、ローカル拒否プロキシを使った7回すべてに `models.opencode.ai` への要求が各2件ありました。`opencode.ai` は各0件でした。これは模擬の Web 取得を伴う CLI の記録です。上記の起動用ファイルによる抑止効果は Windows で未確認です。
+**Windows Server 2022**　上記の起動用ファイルによる抑止効果は未確認です。
 
-**同版の比較試験（2026年12月21日）**　別の隔離環境で公式 Linux x64 版の TUI を疑似端末から起動し、各条件1回、約15秒の起動時の要求を比較しました。数字はローカル拒否プロキシで観測した要求件数です。外部サーバーへの到達件数ではありません。
+**Linux での比較（2026年12月21日）**　隔離環境で公式 Linux x64 版 2.5.1 の TUI を疑似端末から起動し、各条件1回、約15秒の起動時の要求を比較しました。数字はローカル拒否プロキシで観測した要求件数です。外部サーバーへの到達や Windows での効果は分かりません。
 
 | `update` の指定 | モデル一覧の取得停止 | `opencode.ai` | `models.opencode.ai` |
 |---|---|---:|---:|

@@ -22,7 +22,7 @@ sources:
   resource: https://man7.org/linux/man-pages/man8/lsof.8.html
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T15:20:10Z'
+  at: '2026-12-24T00:38:10Z'
 x-pikb-id: PIKB-OPS-0006
 x-pikb-target: Oracle Linux 6・7 系の公開 RPM / QEMU 7.2.22 TCG
 x-pikb-checked: '2026-12-21'
@@ -32,7 +32,7 @@ x-pikb-evidence: mixed
 
 **旧版の ss では、PID が表示されていても `pid=` という文字列がないことがある。** さらに、TCP 接続を一つ作っただけで ESTAB が二行になった。同じ VM の中で接続の両端を観測したためだ。
 
-試験日 2026年12月20日。資料と保存済み結果の再確認日 2026年12月21日。以下は公開配布物と架空の通信を使った個人検証の実測値。実際の障害や侵害の記録は使っていない。
+試験日 2026年12月20日。2026年12月24日に保存済みの出力を再確認した。公開 RPM のコマンドを QEMU ゲストで実行し、ゲスト内で開いたループバック接続の表示を比較した。結果が示すのは、この構成での表示形式と行数まで。別のホストの接続や障害の有無は判定できない。
 
 ```mermaid
 flowchart TD
