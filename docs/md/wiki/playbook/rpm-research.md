@@ -22,7 +22,7 @@ sources:
   resource: https://docs.oracle.com/en/operating-systems/oracle-linux/ksplice-user/ksplice-UsingtheuptrackupgradeCommandtoManageKspliceUpdates.html
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-20T15:20:09Z'
+  at: '2026-12-26T12:26:38Z'
 x-pikb-id: PIKB-OPS-0005
 x-pikb-target: Linux / RPM / Oracle Linux 6・7 の配布例
 x-pikb-checked: '2026-12-21'
@@ -110,6 +110,8 @@ iproute 4.11.0-30.el7 x86_64 iproute-4.11.0-30.el7.src.rpm
 ## 4. 報告　再調査に残す情報
 
 「配布元と版 → 確認したファイルと欄 → 判断 → 残る条件」の順に書く。例は「公開 iproute RPM に ss が収録されていた。採取に使われたかは未確認。既存資料で実行パス、引数、日時を確認する」。
+
+**調査記録のどこまでを公開するか。** 配布元の公開ページから同じ版をたどれる場合に限り、照合に必要な URL やハッシュを示す。取得時だけ使える一時 URL、限定配布物の識別情報や内部一覧は手元に残す。例えば「この版の RPM のファイル一覧では指定名を検出できなかった」と書き、別パッケージ、別名、別のアーキテクチャまで調べたかを添える。
 
 CVE の判定では修正のバックポートを確認する。上流の版番号の大小だけで決めない。Ksplice Uptrack が関係する場合は、起動版、`uptrack-uname -r` の実効版、`uptrack-show` の適用済み ID と修正説明を分けて見る。[^backport][^live]
 

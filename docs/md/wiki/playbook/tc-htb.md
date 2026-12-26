@@ -42,7 +42,7 @@ sources:
   resource: https://yum.oracle.com/repo/OracleLinux/OL6/UEKR4/archive/x86_64/index_src.html
 generated:
   by: tool:pikb-r1-ai
-  at: '2026-12-23T03:19:26Z'
+  at: '2026-12-26T12:26:38Z'
 x-pikb-id: PIKB-OPS-0008
 x-pikb-target: Oracle Linux 6.9 / iproute2-ss091226 / HTB / u32
 x-pikb-checked: '2026-12-23'
@@ -392,6 +392,8 @@ Oracle Linux 6 Update 9 の公開配布物と UEK の署名を Oracle 公開鍵�
 通常インストールの全起動処理、物理 NIC の準備タイミング、並行通信時の配分、長時間の性能や特定システムでの動作は未確認。起動時にデバイスがまだ存在しない場合や、後続処理で再作成される場合は同じ結果を保証できない。
 
 旧版の解釈は OL6.9 のソース RPM に含まれる `tc/f_u32.c`、`tc/tc_filter.c`、`tc/tc_util.c` と実行結果を照合した。カーネル側の参照リンクは比較用の UEK 公開コミットで、対象の OL6 ソース RPM 内の `cls_api.c`、`cls_u32.c`、`sch_api.c`、`sch_htb.c` と各ファイルが一致した。[^olsrc][^ueksrc]
+
+**別試験で確認したのは分類だけ。** 帯域と起動の結果には含めない。主試験を追試する場合は上表の条件を使う。次の2版は、分類の比較を再現する場合に限って参照する。
 
 前回の別試験では iproute2 6.1.0 と UEK 2版（上記と `4.1.12-124.42.4.el7uek.x86_64`）を使用した。同一バケットの `/24` が 2048 のとき、`/32` が 3000 なら `/24` 側、100 なら専用の葉に入った。この比較は分類のみで、上表の帯域と起動試験は OL6 用の版だけで行った。[^rpm7]
 
