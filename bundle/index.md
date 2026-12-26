@@ -35,12 +35,15 @@ Linux を中心に、脆弱性の判断と運用手順をまとめています�
 - [公開 RPM で機能の有無を調べる](wiki/playbook/rpm-research.md) — インストールせずに署名・収録ファイル・ソースを確認し、配布物の事実と実行時の状態を分ける。
 - [tc と HTB で宛先別に帯域を制御する](wiki/playbook/tc-htb.md) — OL6.9 の tc で /24 より /32 を優先する。帯域を測らずに別の宛先を含むフィルターの照合順を確認する方法、一時設定、rc.local への直書きと再起動後の実測を示す。
 - [脆弱性調査の進め方と判定基準](wiki/playbook/vulnerability-assessment.md) — 製品の影響、稼働条件、修正、被害の有無を分け、手元にある証拠から判断する。
+- [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 不審なログインを調べるとき、認証・監査・通信記録をどこまで結び付けられるか。過去の記録と現在の状態を分け、照合できなかった点も報告する。
+- [OpenCode で公開 CVE 記事の根拠を照合する](wiki/playbook/opencode-cve-review.md) — 公開 CVE 記事の抜粋で、回答の結論、引用、重大な読み違いを個別に確かめる。根拠のない断定を採用しないための依頼文と記録例。
+- [OpenCode の MCP ツールが呼ばれないとき、どこまで進んだかを調べる](wiki/playbook/opencode-mcp-flow.md) — OpenCode v2.5.1 で、接続、モデルへの提示、権限確認、ツール実行、結果を使う次の推論を切り分ける。
+- [Kiro IDE で OpenCode の読解依頼と再鑑手順を作る](wiki/playbook/opencode-kiro.md) — 公開文から一つの問いを作り、答えを伏せて別の読み手に渡す。原文と回答を照合して、どこを直すか決める。
+- [OpenCode に公開資料を渡すときの分け方と答えの確かめ方](wiki/playbook/opencode-context.md) — 公開文の条件を落とさずに切り出し、対象の取り違えと根拠のない断定を見つける。分割による手戻りを同じ設問で比べる。
 - [OpenCode のセッション履歴から手戻りを減らす](wiki/playbook/opencode-retrospective.md) — OpenCode の実セッションを集計し、正常終了した誤答を探す。Linux で小規模モデル2種の自己提案、規則、Skill、委譲、分割を比較した。
-- [RHEL・Oracle Linux のフォレンジック調査](wiki/playbook/linux-forensics.md) — 認証・監査ログの保全と時系列分析。通信の初動確認から重いプロセス照合を切り離し、必要な場合だけ PID を調べる。
 - [Windows 版 OpenCode の権限と更新確認を管理する](wiki/playbook/opencode-operations.md) — OpenCode 2.5.1 の更新確認とモデル一覧の自動取得を個別に管理する。設定ファイル、起動方法、権限、配布前の確認手順。
 - [QEMU 検証記 旧版の ss で PID が見つからない理由](wiki/playbook/qemu-socket-lab.md) — TCP 接続を一つ作り、ss・netstat・lsof の表示を比較。旧書式とコマンドの取り違えを実測で切り分ける。
 - [ExaWatcher を脆弱性調査に活用する](wiki/playbook/exawatcher-vulnerability.md) — CVE の成立条件を Netstat・Lsof・Ps の記録と照合する。アーカイブの検索、時刻と PID の読み方、判定の限界。
 - [SOS と sundiag から必要な証拠を探す](wiki/playbook/diagnostic-evidence.md) — 既存の SOS と診断票から必要な項目を抽出し、再起動や採取時刻の違いを考慮して判断する。
 - [Windows に OpenCode CLI を導入して最初の応答を確認する](wiki/playbook/opencode-install.md) — 単体版の選択、PowerShell での版確認、モデル選択と応答試験を分けて進める。
 - [OpenCode に Playwright MCP を導入し公開ページを確認する](wiki/playbook/opencode-playwright.md) — V2 のローカル接続、権限を限定した閲覧例、動作確認と停止の方法。
-- [OpenCode で公開 CVE 記事の根拠を照合する](wiki/playbook/opencode-cve-review.md) — ツールを使わず、提示された公開本文の主張と引用を照合する。

@@ -13,6 +13,13 @@ article .reader-tools a.md-source, article .reader-tools .to-sources {
   display:inline-flex; align-items:center; margin:0; min-height:2.5rem;
   font-size:inherit; text-decoration:underline; text-underline-offset:.2em;
 }
+article .reader-tools a.md-source[hidden], article .reader-tools [hidden] {display:none}
+.reader-tools .md-manual {
+  display:block; box-sizing:border-box; width:100%; min-width:0;
+  margin:.5rem 0; padding:.5rem; font:1rem/1.5 monospace;
+  background:var(--paper); color:var(--ink); border:1px solid var(--teal);
+  border-radius:.35rem; user-select:text;
+}
 .reader-tools button {
   color:var(--teal); background:var(--paper); border:1px solid var(--teal);
   font:inherit; font-weight:600; padding:.4rem .8rem; min-height:2.6rem;
@@ -45,4 +52,6 @@ article .footnotes a[href^="#fnref"], article .footnotes a[data-footnote-backref
   article .reader-tools .to-sources {margin-inline-start:0}
   .reader-tools button {padding:.4rem .55rem}
 }
-@media print { .reader-tools button, .reader-tools [role=status] {display:none} }
+@media print { .reader-tools .md-manual, .reader-tools button, .reader-tools [role=status] {display:none} }
+
+.reader-tools .md-manual:focus-visible {outline:3px solid var(--teal); outline-offset:2px}

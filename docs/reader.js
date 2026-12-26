@@ -25,11 +25,26 @@
     const button = panel.querySelector("button")
     const status = panel.querySelector('[role="status"]')
     const mismatch = "記事とMarkdownの対応を確認できないため、コピーを中止しました。"
-    const manual = "自動コピーできません。「Markdown 原文」を右クリックまたは長押ししてリンクをコピーしてください。"
+    const manual = "自動コピーできません。選択したURLをコピーするか、長押ししてコピーしてください。"
+    const field = document.createElement("input")
+    field.type = "text"
+    field.className = "md-manual"
+    field.readOnly = true
+    field.hidden = true
+    field.setAttribute("aria-label", "記事全体のMarkdown URL")
+    const link = panel.querySelector("a.md-source")
+    status.id = "md-copy-status"
+    field.setAttribute("aria-describedby", "md-copy-status md-scope")
+    field.autocomplete = "off"
+    status.after(field)
     if (!canonical(panel)) { status.textContent = mismatch; return }
+    link.hidden = true
     button.hidden = false
     button.addEventListener("click", async event => {
       if (!event.isTrusted || button.hasAttribute("aria-busy")) return
+      field.hidden = true
+      link.hidden = true
+      field.value = ""
       status.textContent = ""
       const url = canonical(panel)
       if (!url) { status.textContent = mismatch; return }
@@ -38,11 +53,17 @@
         await navigator.clipboard.writeText(url)
         if (panel.isConnected && canonical(panel) === url)
           status.textContent = "Markdown URLをコピーしました。"
-      } catch {
+      } catch (error) {
         if (!panel.isConnected || canonical(panel) !== url) return
-        // Manual copying must work even on an isolated preview host.
-        panel.querySelector("a.md-source").href = url
-        status.textContent = manual
+        field.value = url
+        field.hidden = false
+        link.hidden = false
+        const reason = !navigator.clipboard?.writeText ? "この環境では自動コピーを利用できません。"
+          : error?.name === "NotAllowedError" ? "ブラウザーが書き込みを許可しませんでした。"
+          : ""
+        status.textContent = reason + manual
+        field.focus()
+        field.select()
       } finally {
         button.removeAttribute("aria-busy")
       }
