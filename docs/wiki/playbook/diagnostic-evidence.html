@@ -66,18 +66,16 @@ printf 'tar=%s\n' &quot;$meta_rc&quot;
 <p>sundiag は対象別に収集する。AHF では SOS は独立した選択肢で、必ず同梱されるとは限らない。固定のファイル配置は前提にしない。既存の tar なら上の <code>A</code> を差し替えて <code>uname</code>、<code>os-info</code>、<code>imageinfo</code>、<code>sosreport</code> を探す。ZIP なら一覧は <code>unzip -Z1 diagnostic.zip</code> で確認する。アーカイブ中のスクリプトは実行しない。<sup><a href="#user-content-fn-ahf" id="user-content-fnref-ahf" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Oracle AHF コマンドリファレンスの収集対象" aria-label="出典｜Oracle AHF コマンドリファレンスの収集対象">9</a></sup></p>
 <p>第三者の診断票では、検出日、対象コンポーネント、製品識別方法、比較したパッケージ版、実行中の版、バックポートやライブパッチの考慮有無を順に見る。版の単純比較だけなら「要照合」とする。<sup><a href="#user-content-fn-back" id="user-content-fnref-back" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Red Hat ｜ Security Backporting Practice" aria-label="出典｜Red Hat ｜ Security Backporting Practice">10</a></sup></p>
 <h3 id="31-採取時刻が異なる例">3.1 採取時刻が異なる例<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-採取時刻が異なる例" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
-<p>同一ノードについて、既存の資料から次の情報を読み取ったとする。時刻は UTC、記号 A と B は説明用。</p>
-<pre><code class="language-text">09:00  SOS       uname の起動版 A、導入済み RPM は A と B
-09:30  OS 記録   再起動
-09:45  診断票    最新 RPM B を検出、起動版の根拠なし
-</code></pre>
-<ol>
-<li>09:00 の起動版は A。B は導入済みだが稼働を確認できない。Uptrack の記録がなければ実効版も保留。</li>
-<li>09:30 を境に起動が変わった。09:45 に A を引き継がず、B で起動したとも決めない。再起動後の起動記録や同時点の <code>uname</code> が必要。</li>
-<li>09:45 の通信相手を問われたら、RPM 一覧からは判断できない。<a href="./exawatcher-vulnerability" class="internal internal-link alias" data-slug="wiki/playbook/exawatcher-vulnerability">ExaWatcher の観測時刻と接続の照合</a> に進む。</li>
-</ol>
+<blockquote>
+<p><strong>引継ぎ例（架空・同一ノード・時刻はすべて UTC）</strong>　09:45 の起動版と修正の反映状況を調べる。A、B は説明用の版名。</p>
+<p><strong>確認済み</strong>　09:00 の SOS で、RPM 一覧から導入版 A・B、<code>uname</code> から起動版 A を確認。B の稼働は確認できず、同時点の Uptrack 記録がないため実効版は保留。OS 記録に 09:30 の再起動がある。</p>
+<p><strong>保留</strong>　09:45 の診断票で分かるのは、導入済みの最新 RPM が B という点まで。再起動前の A は引き継げず、B で起動した根拠もない。09:45 の起動版・実効版と個別の修正反映は保留。</p>
+<p><strong>次に見る既存資料</strong>　同一ノードの起動ログで 09:45 を含む起動区間とそのカーネル版を確認する。09:45 の SOS があれば、<code>uname -a</code> の原行でも起動版を照合できる。起動版だけ判明しても、実効版とライブパッチの反映は保留。同じ起動区間の 09:45 時点に対応する Uptrack 記録で実効版を確認し、適用済み ID を対象アドバイザリと照合する。</p>
+<p><strong>終了条件</strong>　新規採取や出力が許可されていなければ、既存資料の照合で終了する。今回は「09:45 の起動版を示す記録と同時点の Uptrack 記録が不足」として保留を引き継ぐ。</p>
+</blockquote>
+<p>09:45 の通信相手を問われたら、RPM 一覧からは判断できない。<a href="./exawatcher-vulnerability" class="internal internal-link alias" data-slug="wiki/playbook/exawatcher-vulnerability">ExaWatcher の観測時刻と接続の照合</a> に進む。</p>
 <h2 id="4-不足時の採取判断">4. 不足時の採取判断<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-不足時の採取判断" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
-<p><strong>ここからは新規ファイルが発生する。</strong> 採取が許可され、対象、時間帯、負荷、空き容量、出力先、保管期限、閲覧者が確定した場合に限る。対象機での任意のコマンド実行や出力を許可していない場合はここで終了する。</p>
+<p><strong>以降の採取では新規ファイルが発生する。</strong> 対象機でのコマンド実行や出力が許可されていない場合は、既存資料で確認できた範囲と保留理由を示してここで終了する。採取に進めるのは、採取が許可され、対象、時間帯、負荷、空き容量、出力先、保管期限、閲覧者が確定した場合に限る。</p>
 <div class="table-container"><div class="tabular"><table><thead><tr><th>環境</th><th>人が採取を計画するときの確認</th><th>許可後の操作例</th></tr></thead><tbody><tr><td>Oracle Linux 6・7 の旧形式</td><td><code>rpm -q sos</code> と対象版のヘルプを確認。OL7 公式例では <code>sudo sosreport -l</code> がプラグイン一覧</td><td>旧形式の <code>sudo sosreport</code>。範囲限定が可能なら対象版の <code>-o</code> 指定を検討。OL7 公式例の保存先は <code>/tmp</code>。実際の出力先を優先 <sup><a href="#user-content-fn-sos" id="user-content-fnref-sos" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Oracle Linux 7 ｜ Working With the sosreport Command" aria-label="出典｜Oracle Linux 7 ｜ Working With the sosreport Command">11</a></sup></td></tr><tr><td>RHEL 8 など</td><td>対象版で新形式を確認</td><td><code>sudo sos report</code>。通常 <code>/var/tmp</code> に出力される。旧版と混同しない <sup><a href="#user-content-fn-sosrh" id="user-content-fnref-sosrh" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Red Hat Enterprise Linux 8 ｜ Generating an sos report" aria-label="出典｜Red Hat Enterprise Linux 8 ｜ Generating an sos report">12</a></sup></td></tr><tr><td>Oracle AHF</td><td><code>tfactl diagcollect -help</code> で利用版の対象・ノード・期間・出力範囲を確認</td><td>計算ノード向けは <code>-sundiagcompute</code>、セル向けは <code>-sundiagcell</code>、SOS は <code>-sosreport</code>。必要な選択肢だけを採取計画に含める <sup><a href="#user-content-fn-ahf" id="user-content-fnref-ahf-2" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜Oracle AHF コマンドリファレンスの収集対象" aria-label="出典｜Oracle AHF コマンドリファレンスの収集対象">9</a></sup></td></tr></tbody></table></div></div>
 <p>オプション名だけでは対象範囲が確定しない。AHF のローカル実行が単一ノードだけの採取を意味するとは限らない。既定値のまま一括実行しない。採取後は終了状態、対象、期間、欠落、保管先を確認する。設定やログを含む元資料は外部サービスに渡さない。</p>
 <p><a href="./vulnerability-assessment" class="internal internal-link alias" data-slug="wiki/playbook/vulnerability-assessment">脆弱性の判断手順に戻る</a></p>

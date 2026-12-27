@@ -64,11 +64,18 @@ exit /b %errorlevel%
 <ol>
 <li><code>/new</code> で目的が異なる作業を分ける。新しい会話が永続設定や既存履歴を消すわけではない。</li>
 <li><code>/models</code> と <code>/agents</code> で選択を確認する。問いを一つに絞り、公開された入力、出力形式、禁止操作を先に示す。<sup><a href="#user-content-fn-tui" id="user-content-fnref-tui" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜OpenCode ｜ TUI" aria-label="出典｜OpenCode ｜ TUI">15</a></sup></li>
-<li>回答中の出典と本文を照合する。推測や確認していない行為が「実施済み」に変わっていないかを見る。</li>
-<li>権限要求、同じツールの繰り返し、入力にない固有名詞が出たら中断する。新しい会話で短い公開例を使い、モデル選択、指示、ツールの順に切り分ける。</li>
+<li>回答が届いたら、問いに答えているか、引用した原文がその結論を支えるかを確かめる。推測や確認していない行為が「実施済み」に変わっていないかを見る。</li>
+<li>権限要求、同じツールの繰り返し、入力にない固有名詞が出たら中断する。再開する前に、操作の有無と結果を確かめる。</li>
 </ol>
+<ul>
+<li><strong>公開文の読解中に応答が途切れたら</strong>、まずツール操作の有無を確かめる。操作がなかったと確認できた場合に限り、接続先とモデルの選択、指示の内容、ツールの利用条件の順に見直す。新しい会話でツールを使わず、短い公開文について一問だけ試す。</li>
+<li><strong>操作の有無や結果が分からない場合</strong>は、新しい会話でも同じ依頼を再送しない。同じセッションの既存記録で、対象の操作と終了時の結果を照合する。タイムアウトだけでは未実行と判断できない。結果を確認できなければ再実行を保留する。</li>
+</ul>
 <h2 id="5-次に読む記事">5. 次に読む記事<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-次に読む記事" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <ul>
+<li><a href="./opencode-context" class="internal internal-link alias" data-slug="wiki/playbook/opencode-context">公開資料をどこで切り出すか</a>　引用だけでは条件が足りないときは、原文の該当節に戻り、主語と例外、表なら列見出しと注記まで確認する。条件がそろわなければ判断を保留する。</li>
+<li><a href="./opencode-kiro" class="internal internal-link alias" data-slug="wiki/playbook/opencode-kiro">別の読み手に再鑑を頼む</a>　先の回答を伏せ、同じ公開文と問いを渡す。読み手が自分の結論と根拠を記録してから、先の回答と比べる。</li>
+<li><a href="./opencode-mcp-flow" class="internal internal-link alias" data-slug="wiki/playbook/opencode-mcp-flow">許可済みの MCP でどこまで進んだかを調べる</a>　既存の記録で接続、ツールの選択、実行結果、回答への反映を順に追う。結果不明の操作は再送しない。</li>
 <li><a href="./opencode-cve-review" class="internal internal-link alias" data-slug="wiki/playbook/opencode-cve-review">公開された CVE 記事を読み合わせる</a>　ツールなしの使い方。</li>
 <li><a href="./opencode-playwright" class="internal internal-link alias" data-slug="wiki/playbook/opencode-playwright">Playwright MCP で公開ページを確認する</a>　ブラウザーの利用自体が許可されている場合の別構成。</li>
 </ul>
