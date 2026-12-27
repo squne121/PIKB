@@ -96,7 +96,7 @@ x-pikb-evidence: mixed
 ---
 # OpenCode のセッション履歴から手戻りを減らす
 
-**小規模モデルの回答を毎回直しているなら、まず「正常終了した誤答」を拾う。** OpenCode に配布物の台帳を照合させた。初見の8問で2モデルとも全件が正常終了し、指定どおりに使えた回答は0件。実際の失敗履歴を読ませて提案させた一文を加えても、両方とも0件だった。
+**小規模モデルの回答を毎回直しているなら、まず「正常終了した誤答」を拾う。** OpenCode に配布物の台帳を照合させた。初見の8問では、原文の条件で2モデルとも全件が正常終了し、指定どおりに使えた回答は0件。実際の失敗履歴を読ませて提案させた一文を加えても、両方とも0件だった。
 
 一方、もともと両モデルが全問正解できた単問では、その一文を加えると1/3問と0/3問に落ちた。**今回は自己提案を常用設定に入れない。** 版とファイル名で機械的に引ける値は、後述する採点用の照合処理をそのまま使う。モデルを使う工程を一つ減らすことも、振り返りの成果になる。
 
@@ -172,7 +172,7 @@ Linux の追記比較で Qwen2.5 の保存先を使い、`session list --standal
 ```powershell
 $ids = @('ses_EXAMPLE_A','ses_EXAMPLE_B')
 $ver = opencode --version
-if ($LASTEXITCODE -ne 0 -or ($ver -join '').Trim() -notmatch '^(?:opencode\s+)?v?2\.(?:5\.1|6\.7)) { throw 'version' }
+if ($LASTEXITCODE -ne 0 -or @($ver).Count -ne 1 -or ($ver -join '').Trim() -notmatch '^(?:opencode\s+)?v?2\.(?:5\.1|6\.7)$') { throw 'version' }
 if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { throw 'duplicate' }
 $project = $null
 $rows = for ($n=0; $n -lt $ids.Count; $n++) {
@@ -192,35 +192,6 @@ $rows = for ($n=0; $n -lt $ids.Count; $n++) {
     Case = $n+1
     User = @($m | Where-Object type -eq 'user').Count
     Extra = @($m | Where-Object type -eq 'user' | Select-Object -Skip 1).Count
-    Calls = $t.Count
-    Errors = @($t | Where-Object { $_.state.status -eq 'error' }).Count
-    RetryRows = @($a | Where-Object { $null -ne $_.retry }).Count
-    Failed = @($end | Where-Object outcome -eq 'failed').Count
-    Interrupted = @($end | Where-Object outcome -eq 'interrupted').Count
-    Compactions = @($m | Where-Object type -eq 'compaction').Count
-    Tail = $m[-1].type
-  }
-}
-$rows | Format-Table
-```) { throw 'version' }
-if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { throw 'duplicate' }
-$project = $null
-$rows = for ($n=0; $n -lt $ids.Count; $n++) {
-  $raw = opencode session export $ids[$n] --sanitize
-  if ($LASTEXITCODE -ne 0) { throw 'export' }
-  $d = ($raw -join " ") | ConvertFrom-Json -Depth 100 -ErrorAction Stop
-  if ($d.info.id -cne $ids[$n] -or !$d.info.projectID -or
-      $d.info.parentID -or $d.info.fork -or $d.messages -isnot [array]) { throw 'scope' }
-  if ($n -eq 0) { $project = $d.info.projectID }
-  if ($project -cne $d.info.projectID) { throw 'project' }
-  $m = $d.messages
-  if ($m.Count -eq 0) { throw 'empty' }
-  $a = @($m | Where-Object type -eq 'assistant')
-  $t = @($a | ForEach-Object { $_.content } | Where-Object type -eq 'tool')
-  $end = @($m | Where-Object type -eq 'idle')
-  [pscustomobject]@{
-    Case = $n+1
-    User = @($m | Where-Object type -eq 'user').Count
     Calls = $t.Count
     Errors = @($t | Where-Object { $_.state.status -eq 'error' }).Count
     RetryRows = @($a | Where-Object { $null -ne $_.retry }).Count

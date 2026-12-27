@@ -30,7 +30,7 @@
 <p>tar が 0、grep が 0 のときだけ候補を調べる。tar が 0 で grep が 1 なら検索した名前に一致なし。tar が非ゼロ、または grep が 2 以上なら失敗。両方の診断を確認する。</p>
 <p>一覧の grep は候補の絞り込みに使う。一致なしだけで未収録とは決めない。警告も失敗もない全件一覧（<code>tar -tf &quot;$A&quot;</code> の直後に <code>echo &quot;$?&quot;</code> で 0 を確認）で対象がなければ、このアーカイブには未収録と記録する。指定名での読み取り失敗だけなら原因は未確定。</p>
 <h3 id="一つの通常ファイルを選ぶ">一つの通常ファイルを選ぶ<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一つの通常ファイルを選ぶ" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
-<p>同じ採取ルートにある <code>uname -a</code> の実名に <code>F</code> を置き換える。以下では、同じアーカイブを変更せず、メタデータ確認と内容抽出の両方で GNU tar の <code>--no-recursion</code> を名前より前に置く。<code>F</code> の下にある別名（例 <code>F/extra</code>）の内容を混ぜないためである。既定の名前照合を変える設定（<code>TAR_OPTIONS</code> など）がある場合や、解析端末の <code>tar --help</code> でこのオプションを確認できない場合は進めない。</p>
+<p>同じ採取ルートにある <code>uname -a</code> の実名に <code>F</code> を置き換える。たとえば、アーカイブに <code>F</code> と <code>F/extra</code> があると、GNU tar の既定の照合では <code>F</code> だけを指定しても両方が選ばれ得る。照会で <code>F</code> の1件に絞れても、抽出時に既定の照合に戻すと <code>F/extra</code> の内容が混ざり得る。同じアーカイブを変更せず、メタデータ照会と内容抽出の両方で <code>--no-recursion</code> を名前より前に置く。既定の名前照合を変える設定（<code>TAR_OPTIONS</code> など）がある場合や、解析端末の <code>tar --help</code> でこのオプションを確認できない場合は進めない。</p>
 <pre><code class="language-bash">F=sosreport-example/sos_commands/kernel/uname_-a
 meta_rc=0
 tar --no-recursion -tvf &quot;$A&quot; -- &quot;$F&quot; || meta_rc=$?

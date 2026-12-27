@@ -5,7 +5,7 @@
 <a class="to-sources" href="#sources">出典を見る（39件）↓</a></div>
 <span role="status" aria-live="polite" aria-atomic="true"></span>
 <div class="scope-note" id="md-scope">記事全体のMarkdown URLです。 引用には出典欄の原資料をお使いください。</div></div>
-<p><strong>小規模モデルの回答を毎回直しているなら、まず「正常終了した誤答」を拾う。</strong> OpenCode に配布物の台帳を照合させた。初見の8問で2モデルとも全件が正常終了し、指定どおりに使えた回答は0件。実際の失敗履歴を読ませて提案させた一文を加えても、両方とも0件だった。</p>
+<p><strong>小規模モデルの回答を毎回直しているなら、まず「正常終了した誤答」を拾う。</strong> OpenCode に配布物の台帳を照合させた。初見の8問では、原文の条件で2モデルとも全件が正常終了し、指定どおりに使えた回答は0件。実際の失敗履歴を読ませて提案させた一文を加えても、両方とも0件だった。</p>
 <p>一方、もともと両モデルが全問正解できた単問では、その一文を加えると1/3問と0/3問に落ちた。<strong>今回は自己提案を常用設定に入れない。</strong> 版とファイル名で機械的に引ける値は、後述する採点用の照合処理をそのまま使う。モデルを使う工程を一つ減らすことも、振り返りの成果になる。</p>
 <p>2026年12月24日、個人用 Linux 検証環境で OpenCode 2.5.1 を実行。Windows Server 2022 では今回の問題を投入し、実セッションを回収する経路を確認できず未実施。社内モデルの精度、人の手直し時間、業務導入の効果は未測定。</p>
 <h2 id="1-何を失敗と数えたか">1. 何を失敗と数えたか<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-何を失敗と数えたか" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
@@ -35,7 +35,7 @@ opencode session list --max-count 20 --format json
 <p>選んだ ID に置き換えて実行する。複数会話から本文を表示せず、処理の異常や圧縮のある会話を探す。</p>
 <pre><code class="language-powershell">$ids = @('ses_EXAMPLE_A','ses_EXAMPLE_B')
 $ver = opencode --version
-if ($LASTEXITCODE -ne 0 -or ($ver -join '').Trim() -notmatch '^(?:opencode\s+)?v?2\.(?:5\.1|6\.7)) { throw 'version' }
+if ($LASTEXITCODE -ne 0 -or @($ver).Count -ne 1 -or ($ver -join '').Trim() -notmatch '^(?:opencode\s+)?v?2\.(?:5\.1|6\.7)$') { throw 'version' }
 if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { throw 'duplicate' }
 $project = $null
 $rows = for ($n=0; $n -lt $ids.Count; $n++) {
@@ -55,35 +55,6 @@ $rows = for ($n=0; $n -lt $ids.Count; $n++) {
     Case = $n+1
     User = @($m | Where-Object type -eq 'user').Count
     Extra = @($m | Where-Object type -eq 'user' | Select-Object -Skip 1).Count
-    Calls = $t.Count
-    Errors = @($t | Where-Object { $_.state.status -eq 'error' }).Count
-    RetryRows = @($a | Where-Object { $null -ne $_.retry }).Count
-    Failed = @($end | Where-Object outcome -eq 'failed').Count
-    Interrupted = @($end | Where-Object outcome -eq 'interrupted').Count
-    Compactions = @($m | Where-Object type -eq 'compaction').Count
-    Tail = $m[-1].type
-  }
-}
-$rows | Format-Table
-```) { throw 'version' }
-if (@($ids | Sort-Object -Unique).Count -ne $ids.Count) { throw 'duplicate' }
-$project = $null
-$rows = for ($n=0; $n -lt $ids.Count; $n++) {
-  $raw = opencode session export $ids[$n] --sanitize
-  if ($LASTEXITCODE -ne 0) { throw 'export' }
-  $d = ($raw -join &quot; &quot;) | ConvertFrom-Json -Depth 100 -ErrorAction Stop
-  if ($d.info.id -cne $ids[$n] -or !$d.info.projectID -or
-      $d.info.parentID -or $d.info.fork -or $d.messages -isnot [array]) { throw 'scope' }
-  if ($n -eq 0) { $project = $d.info.projectID }
-  if ($project -cne $d.info.projectID) { throw 'project' }
-  $m = $d.messages
-  if ($m.Count -eq 0) { throw 'empty' }
-  $a = @($m | Where-Object type -eq 'assistant')
-  $t = @($a | ForEach-Object { $_.content } | Where-Object type -eq 'tool')
-  $end = @($m | Where-Object type -eq 'idle')
-  [pscustomobject]@{
-    Case = $n+1
-    User = @($m | Where-Object type -eq 'user').Count
     Calls = $t.Count
     Errors = @($t | Where-Object { $_.state.status -eq 'error' }).Count
     RetryRows = @($a | Where-Object { $null -ne $_.retry }).Count
