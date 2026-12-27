@@ -4,15 +4,15 @@
 
 ## 脆弱性調査
 
-- [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](bundle/wiki/reference/cve-2026-5121.md): PID が分からないときの調査順序、同梱版の確認、採取済み SOS・sundiag の読み方を Oracle Linux 6・7 で比較する。
+- [CVE-2026-5121 32ビットの libarchive で ISO を読むときの影響判定](bundle/wiki/reference/cve-2026-5121.md): 64ビット OS でも、委譲先を含む未修正の32ビット版 libarchive が信頼できない ISO の zisofs データを読むと異常終了し得る。導入済み RPM だけで使用は判断できない。
 - [CVE-2023-50387 KeyTrap で DNSSEC の署名検証が CPU を占有する条件](bundle/wiki/reference/cve-2023-50387.md): DNSKEY と署名の照合で名前解決が滞る。自機と上流のどちらが検証するかを確認し、配布元の修正と照合する。
 - [CVE-2023-50868 NSEC3 の不在証明で名前解決が遅れる条件](bundle/wiki/reference/cve-2023-50868.md): 存在しない名前の検証で CPU を消費する問題。検証する側とゾーンを管理する側を分けて調べる。
-- [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](bundle/wiki/reference/cve-2026-116373.md): SSL を受け付けるプロセスと接続経路を特定し、検査停止がメール配送にどう影響するかを判断する。
+- [CVE-2026-116373 SpamAssassin の SSL 接続で spamd が応答できなくなる条件](bundle/wiki/reference/cve-2026-116373.md): メールを検査する SpamAssassin 3.0.0～4.0.2 の未修正の spamd 自身が SSL 接続を受け、攻撃者が接続できると検査が止まり得る。配送成功だけでは検査成功を判断できない。
 - [CVE-2026-129892 Perl の証明書照合用リストを更新するときの影響判定](bundle/wiki/reference/cve-2026-129892.md): Perl のリスト更新でコードが混入する条件を、データの格納方式、配布元の修正、更新先と読み込み先から判断する。過去の改変も別に確認する。
-- [CVE-2026-143151 TCP 認証の構成によって検証が抜ける問題](bundle/wiki/reference/cve-2026-143151.md): TCP-MD5 と TCP-AO の組み合わせで判断する。64ビットでも確認が必要。
-- [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](bundle/wiki/reference/cve-2026-143223.md): AF_UNIX の回収処理で起こる通信障害。標準の64ビット RHEL で条件外となる理由を示す。
-- [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](bundle/wiki/reference/cve-2026-146027.md): 64ビットカーネルの互換処理で保護が外れ得る。XFRM 設定とアプリの動作を確認する。
-- [CVE-2026-146172 32ビット環境での XFS 処理停止](bundle/wiki/reference/cve-2026-146172.md): 原文で確認する成立条件と影響。実機、Ksplice Uptrack、SOS、診断資料の読み方。
+- [CVE-2026-143151 TCP 認証の構成によって検証が抜ける問題](bundle/wiki/reference/cve-2026-143151.md): 未修正の Linux で TCP-MD5 と TCP-AO の一方だけが有効な場合、認証を要求する通信への到達性を確認する。64ビットでも構成だけで影響は決まらない。
+- [CVE-2026-143223 32ビット環境で UNIX ソケットの受信データが失われる問題](bundle/wiki/reference/cve-2026-143223.md): 未修正の32ビットカーネルでローカルの AF_UNIX 利用中に管理番号が一周すると受信データを失い得る。製品分類と稼働ビルドの幅を分けて判定する。
+- [CVE-2026-146027 32ビットアプリの IPsec ポリシーが欠落する条件](bundle/wiki/reference/cve-2026-146027.md): 32ビットアプリが未修正の XFRM 互換処理を通るとソケット単位の IPsec 保護が欠落し得る。Red Hat が挙げる複数テンプレートの設定と、実際の露出を別々に確認する。
+- [CVE-2026-146172 32ビット環境での XFS 処理停止](bundle/wiki/reference/cve-2026-146172.md): 未修正の32ビットカーネルで XFS に書き込めても、4 GiB 以上の位置で未書き込み領域を扱う該当経路が不明なら成立は保留。ファイル処理の停止と破損を区別する。
 - [CVE-2026-157866 LibVNCServer の影響を画面の送信元から判断する](bundle/wiki/reference/cve-2026-157866.md): 画面共有ライブラリ LibVNCServer の未修正の画像変換処理に接続相手の矛盾した指定が届くと、送信側の情報漏えい、停止、コード実行につながり得る。
 
 ## 運用ナレッジ
