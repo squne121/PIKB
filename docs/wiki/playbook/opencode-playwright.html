@@ -70,6 +70,12 @@ node .\node_modules\@playwright\mcp\cli.js --help
 <li><strong>確認不能</strong>　中断した場合や取得範囲が不明な場合は、理由を確認して日付の判定を保留する。見出ししか読めない場合は見出しだけを確認済みとする。構造が空でも「表示なし」とは判定しない。</li>
 </ul>
 <p>認証要求、アクセス制限、別ドメインへの移動など想定外の遷移があれば中断する。構造の取得に失敗した場合や、結果が空、途中で切れているなどの理由で取得範囲を確かめられない場合も中断する。権限を広げず、再試行しない。</p>
+<p><strong>既知の URL から本文を取得でき、Web 検索だけ失敗したら</strong>（Windows での架空例。OpenCode V2、Playwright MCP 0.0.88）。第3節の依頼に操作や許可を追加せず、個人検証で既に残っている記録を照合する。</p>
+<ul>
+<li><strong>最後の成功は本文冒頭の取得</strong>　別のコマンドで版番号が返り、次に既知の公開 URL から本文の冒頭を取得できた（<code>webfetch</code>）。続く Web 検索（<code>websearch</code>）だけが失敗した。検索の記録にはエラーしかなく、検索先に届いたか、なぜ失敗したかは分からない。</li>
+<li><strong>プロキシ経由の確認</strong>　各要求の時刻・宛先を既存のプロキシ記録と照合する。転送を確認できたのが既知 URL の要求だけなら、検索とブラウザーの経路は不明。記録がない場合や要求を特定できない場合も同じ。<a href="./opencode-operations" class="internal internal-link alias" data-slug="wiki/playbook/opencode-operations">モデル一覧の自動取得の比較（第3節）</a> は別の通信を扱う。Linux 版 2.5.1 の起動時に拒否プロキシで観測した要求は、Windows での通過を示さない。</li>
+<li><strong>ブラウザーと端末</strong>　ページへの移動だけでは、描画後の表を読めたか分からない。取得した構造に指定範囲の表がすべて含まれていても、端末での表示は当時の画面、キー入力の受付はその操作への応答で別々に確かめる。裏付けがない項目は保留し、表示の欠けだけでキーの競合と決めない。操作結果が不明なら中断し、再送しない。</li>
+</ul>
 <p>接続失敗なら Node と CLI のパス、ブラウザー起動失敗なら指定した Edge、操作不能ならツール名と権限を確認する。中断した場合も、終了時にはサーバーを切断し <code>disabled</code> を <code>true</code> に戻して接続状態を再確認する。検証用の設定を通常の <a href="./opencode-operations" class="internal internal-link alias" data-slug="wiki/playbook/opencode-operations">会話専用の運用</a> に混ぜない。</p>
 <section data-footnotes="true" class="footnotes"><h2 id="sources"><span id="footnote-label">出典</span><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#footnote-label" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2><p class="source-guide">技術的な判断の根拠には、対象版と該当箇所を確かめた上で原資料を引用してください。「出典」は資料の種別が未確認です。↩ で本文に戻れます。</p>
 <ol>
