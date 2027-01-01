@@ -26,6 +26,7 @@ rpmkeys --dbpath &quot;$DB&quot; --checksig --verbose &quot;$P&quot;
 </code></pre>
 <p>署名とダイジェストの両方を読む。<code>NOKEY</code>、署名なし、署名失敗、想定外の鍵、検証不能のいずれかならいったん中止。鍵の短い ID だけで信頼せず、公式に掲載された指紋と照合する。検証を無効化して先に進めない。</p>
 <h3 id="22-パッケージと収録先を調べる">2.2 パッケージと収録先を調べる<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#22-パッケージと収録先を調べる" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>版の照会、一覧の取得、名前の検索は、各処理の直後に成否を確認します。版の照会に失敗しても検索結果が出る場合があり、一覧取得に失敗してもエラーの表示自体は成功し得ます。最後の結果だけで全体の成功を判断しないでください。先頭の照会には Epoch が含まれません。必要な版情報が欠けた場合、処理に失敗した場合、検索の不一致とエラーを区別できない場合は保留します。不一致から分かるのは、この一覧に条件と一致するパスが見つからなかったことまでです。</p>
 <p>上と同じシェルで、署名確認後に実行する。<code>-p</code> はファイルを照会対象にする指定。<code>-l</code> で一覧を取得する。失敗と「一覧にない」を分けるため、先に照会の成否を確かめる。<sup><a href="#user-content-fn-query" id="user-content-fnref-query" data-footnote-ref="true" aria-describedby="footnote-label" class="internal alias" title="出典｜rpm マニュアル ｜ パッケージの照会" aria-label="出典｜rpm マニュアル ｜ パッケージの照会">4</a></sup></p>
 <pre><code class="language-sh">rpm --dbpath &quot;$DB&quot; -qp --qf '%{NAME} %{VERSION}-%{RELEASE} %{ARCH} %{SOURCERPM}\n' &quot;$P&quot;
 if files=$(rpm --dbpath &quot;$DB&quot; -qpl &quot;$P&quot;); then

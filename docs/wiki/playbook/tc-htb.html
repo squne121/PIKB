@@ -18,6 +18,7 @@
 <h2 id="2-変更前に設定と空き番号を確認する"><span id="2-既存の-prio-1-を残して例外を追加する"></span>2. 変更前に設定と空き番号を確認する<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-変更前に設定と空き番号を確認する" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <h3 id="21-送信経路と起動設定"><span id="21-先に読むもの"></span>2.1 送信経路と起動設定<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#21-送信経路と起動設定" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
 <p>例では <code>veth0</code> から送る 192.0.2.42 だけを <code>1:10</code>、同じネットワークの .43 などを <code>1:20</code> に入れる。アドレスとデバイス名は隔離試験用。最初に既存の構成記録、起動設定、同じ時刻・名前空間の出力を読む。不足する場合は作業者が対象側で次を確認する。ファイル内容に非公開情報がある場合は画面や記録の扱いにも注意する。</p>
+<p>以下の照会には起動設定の全行表示が含まれる。<strong>全行を表示できない場合は、このブロックをまとめて実行しない。</strong> 閲覧できる既存記録に戻り、変更に必要な範囲を確認できなければ作業を止める。</p>
 <p>この後のブロックでは <code>printf</code> が次の操作や出力項目を標準出力に示す。<code>&amp;&amp;</code> は前のコマンドの終了値が 0 のときだけ次へ進む。<strong>表示内容が正しいかは人が確認する。</strong> 照会と変更は分けて実行する。途中まで成功した変更は自動で戻らない。</p>
 <pre><code class="language-sh">printf '%s\n' '【起動中のカーネル】' &amp;&amp;
 uname -r &amp;&amp;
@@ -109,6 +110,7 @@ class htb 1:40 parent 1:1
 </code></pre>
 <p>B の葉 <code>1:11</code> は親 <code>1:1</code> よりも上に表示された。この UEK の HTB は内部のハッシュ表をたどってクラスを列挙する。<strong>フィルターの <code>flowid</code> とクラス ID を対応させ、親子関係は <code>parent</code> で確認する。</strong> この例の <code>1:30</code> は既定の葉、<code>1:40</code> は予備の葉で、表示位置から優先度は分からない。<a href="#fn-r3-classes" class="footnote-ref" id="fnref-r3-classes-2" role="doc-noteref" title="出典｜Oracle UEK ｜ sch_htb.c の htb_walk とクラスの列挙" aria-label="出典｜Oracle UEK ｜ sch_htb.c の htb_walk とクラスの列挙"><sup>[4]</sup></a><a href="#fn-r3-buckets" class="footnote-ref" id="fnref-r3-buckets-1" role="doc-noteref" title="出典｜Oracle UEK ｜ sch_api.c のクラス表への登録と拡張" aria-label="出典｜Oracle UEK ｜ sch_api.c のクラス表への登録と拡張"><sup>[11]</sup></a></p>
 <h2 id="3-一時設定を適用する">3. 一時設定を適用する<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-一時設定を適用する" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>第2.2節末の変更枠・権限・中止条件と、第5節の戻し方を先に確認する。</p>
 <h3 id="31-既存の-24-に-32-だけ追加する">3.1 既存の /24 に /32 だけ追加する<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-既存の-24-に-32-だけ追加する" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
 <p>第2節の例と一致し、葉 <code>1:10</code> が専用に確保されている場合の操作。カーネルの状態が直ちに変わる。設定ファイルには書き込まれない。</p>
 <pre><code class="language-sh">printf '%s\n' '【/32 を order 100 で 1:10 に分類】' &amp;&amp;
@@ -116,6 +118,7 @@ class htb 1:40 parent 1:1
 printf '%s\n' '【追加直後の照合順と宛先】' &amp;&amp;
 /sbin/tc -s -d filter show dev veth0 parent 1:
 </code></pre>
+<p><strong>追加後の照会だけが失敗した場合も、再追加しない。</strong> 追加した規則が残っている可能性がある。第2.2節で現行の規則を確認できるまで変更を止める。</p>
 <p>次のように <code>order 100</code> が <code>2048</code> より前にあることを確認する。出力の統計欄は省略した。実際の <code>fh</code> を切り戻し用に記録する。</p>
 <pre><code class="language-text">filter protocol ip pref 1 u32 fh 800::64 order 100 key ht 800 bkt 0 flowid 1:10
   match c000022a/ffffffff at 16
@@ -123,6 +126,7 @@ filter protocol ip pref 1 u32 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:2
   match c0000200/ffffff00 at 16
 </code></pre>
 <h3 id="32-htb-から新設する場合"><span id="3-新設する場合の-htb-と-200-mbits"></span>3.2 HTB から新設する場合<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-htb-から新設する場合" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>第2.2節から直接ここへ進んだ場合も、同節末の変更枠・権限・中止条件と第5節の復旧方法を先に確認する。</p>
 <p><strong>既存の HTB に次の一式を重ねない。</strong> 変更前が既定状態で、この設定が送信側全体を専有できる場合だけ使う。既存の独自 qdisc を削除して開始しない。通信開始前または保守時間内に行う。途中で失敗した場合は部分的な設定が残るので、第2.2節で残存状態を確認する。</p>
 <div class="table-container"><div class="tabular"><table><thead><tr><th>クラス</th><th>対象</th><th style="text-align:right;">rate</th><th style="text-align:right;">ceil</th></tr></thead><tbody><tr><td><code>1:1</code></td><td>親全体</td><td style="text-align:right;">500</td><td style="text-align:right;">500</td></tr><tr><td><code>1:10</code></td><td>.42 専用</td><td style="text-align:right;">200</td><td style="text-align:right;">200</td></tr><tr><td><code>1:20</code></td><td>/24 の残り全体</td><td style="text-align:right;">200</td><td style="text-align:right;">300</td></tr><tr><td><code>1:30</code></td><td>未一致の通信全体</td><td style="text-align:right;">100</td><td style="text-align:right;">500</td></tr></tbody></table></div></div>
 <p>単位は Mbit/s。<code>rate</code> は親から割り当てる帯域、<code>ceil</code> は余剰を借りるときの上限。子の配分は 200 + 200 + 100 = 500。200 Mbit/s は <code>200mbit</code> または <code>200Mbit</code>。この版の <code>200mbps</code> は毎秒 200 MB、すなわち 1,600 Mbit/s と解釈される。<a href="#fn-r2-5" class="footnote-ref" id="fnref-r2-16" role="doc-noteref" title="出典｜tc-htb(8) ｜ CLASSIFICATION・QDISC・CLASSES" aria-label="出典｜tc-htb(8) ｜ CLASSIFICATION・QDISC・CLASSES"><sup>[7]</sup></a><a href="#fn-r2-6" class="footnote-ref" id="fnref-r2-17" role="doc-noteref" title="出典｜Oracle Linux 6 Update 9 ｜ iproute-2.6.32-54.0.1.el6.src.rpm の掲載先" aria-label="出典｜Oracle Linux 6 Update 9 ｜ iproute-2.6.32-54.0.1.el6.src.rpm の掲載先"><sup>[8]</sup></a></p>
@@ -157,6 +161,7 @@ printf '%s\n' '【各クラスの累積送信量 Sent】' &amp;&amp;
 <h2 id="4-rclocal-に直接書いて恒久化する"><span id="fnref24"></span><span id="fn24"></span><span id="fnref23"></span><span id="fn23"></span><span id="fnref22"></span><span id="fn22"></span><span id="fnref21"></span><span id="fn21"></span><span id="fnref20"></span><span id="fn20"></span><span id="42-systemd-のサービスファイルを使う場合"></span><span id="4-起動時に復元する"></span>4. rc.local に直接書いて恒久化する<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-rclocal-に直接書いて恒久化する" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <h3 id="41-書き込む場所と範囲"><span id="41-rclocal-を使う場合"></span>4.1 書き込む場所と範囲<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#41-書き込む場所と範囲" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
 <p>OL6 では <code>/etc/rc.local</code> に初期化処理を追加できる。確認した RPM では <code>/etc/rc.local</code> と <code>/etc/rc3.d/S99local</code> は両方とも <code>/etc/rc.d/rc.local</code> を指していた。ランレベル3で <code>/etc/rc.d/rc</code> が実行可能な <code>S99local</code> を呼ぶ。リンク先を二重に編集しない。<a href="#fn-r2-20" class="footnote-ref" id="fnref-r2-20" role="doc-noteref" title="出典｜Oracle Linux 6 ｜ About Service Scripts" aria-label="出典｜Oracle Linux 6 ｜ About Service Scripts"><span id="fnref19"></span><sup>[12]</sup></a><a href="#fn-r2-3" class="footnote-ref" id="fnref-r2-21" role="doc-noteref" title="出典｜Oracle Linux 6 Update 9 ｜ iproute・initscripts・upstart の配布一覧" aria-label="出典｜Oracle Linux 6 Update 9 ｜ iproute・initscripts・upstart の配布一覧"><sup>[5]</sup></a></p>
+<p>第2.2節末の承認と管理権限を確認し、中止条件に該当する場合は編集しない。</p>
 <p>作業者が変更前の内容・所有者・モード・必要なセキュリティ属性を既存の変更管理手順で保全する。第2.1節でリンク先が一致し、起動時にデバイスとモジュールが準備済みになることを確認できた場合に、既存のファイルを編集する。別のコマンドファイルは作らない。</p>
 <pre><code class="language-sh">printf '%s\n' '【起動時の設定を直接編集】' &amp;&amp;
 vi /etc/rc.d/rc.local
@@ -170,6 +175,7 @@ vi /etc/rc.d/rc.local
 </code></pre>
 <p>上は単独の追加部分。第3.2節と同じ連結にする場合は、直前の <code>/24</code> 行を <code>&amp;&amp;</code> で終え、上の <code>/32</code> 行の後ろに失敗時の <code>||</code> と警告を置く。既存の失敗処理の後ろに無条件でつなぐと、基本設定の失敗時にも例外だけが実行される。第3.2節の完成形と照合する。</p>
 <h3 id="42-保存後と次回起動後の確認">4.2 保存後と次回起動後の確認<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#42-保存後と次回起動後の確認" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>保存後も第2.1節と同じく、起動設定の全行表示が許されなければ以下をまとめて実行しない。閲覧できる既存記録で必要な照合ができなければ、反映を保留する。</p>
 <pre><code class="language-sh">printf '%s\n' '【rc.local の構文検査（正常時は出力なし）】' &amp;&amp;
 /bin/bash -n /etc/rc.d/rc.local &amp;&amp;
 printf '%s\n' '【編集後の所有者と実行権限】' &amp;&amp;
@@ -181,18 +187,20 @@ cat /etc/rc.d/rc.local &amp;&amp;
 printf '%s\n' '【現在のフィルター（ファイル編集だけでは変化しない）】' &amp;&amp;
 /sbin/tc filter show dev veth0 parent 1:
 </code></pre>
-<p>構文検査はシェルの文法だけを確認する。tc の引数やデバイスの存在までは検査しない。変更前との差分が意図した範囲だけで、実行権限が保たれ、重複行や到達できない行がないことを確認する。<strong>ファイルの保存だけでは今の分類は変わらない。</strong> 一時適用済みなら再追加しない。未適用なら第3節で該当する手順だけを実行する。</p>
+<p>構文検査はシェルの文法だけを確認する。tc の引数やデバイスの存在までは検査しない。変更前との差分が意図した範囲だけで、実行権限が保たれ、重複行や到達できない行がないことを確認する。構文、差分、所有者、モード、必要なセキュリティ属性に異常があれば反映を止める。他の変更と競合していれば上書きしない。異常があり、他の変更と競合しないことを確認できた場合に限り、承認された手順で保全した内容と属性に戻し、再照合する。</p>
+<p><strong>ファイルの保存だけでは今の分類は変わらない。</strong> 一時適用済みなら再追加しない。未適用なら第3節で該当する手順だけを実行する。</p>
 <p><code>rc.local</code> 全体の手動再実行は他の起動処理も動かすので避ける。次の計画再起動後に第2.1節、第4.2節の照会、第2.2節の照会を順に繰り返す。保存時と SHA-256 が一致し、対象の <code>/32</code> が1件だけ存在して <code>/24</code> より上にあることを第2.3節の条件で確認する。実際の振り分けも確認する場合は、第3.3節で .42 と .43 が別々の葉に入ることを確かめる。再起動前の累積値は引き継がず、起動後の新しい前後差を取る。</p>
 <p>ファイルが同じでも規則がなければ、起動リンク、実行ビット、先行行の失敗、デバイス作成の時刻、後から設定を上書きする処理を調べる。標準出力の見出しは実行直前に出るため、成功の証拠にはならない。起動時の表示が必ずログに残るとも限らない。</p>
 <h2 id="5-追加した規則を戻す"><span id="43-新設を取り消す場合"></span><span id="23-例外だけを戻す"></span>5. 追加した規則を戻す<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-追加した規則を戻す" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
-<p>恒久化済みなら、まず起動ファイルの該当部分を変更前に戻し、連結記号と警告も含めて第4.2節で確認する。これで次回起動時に再作成されなくなる。</p>
+<p><strong>撤回時は第4.2節と第3.3節の確認方法を使い、合格条件は変更前の状態に合わせる。</strong> 恒久化済みなら、他の変更との競合がないことを確認し、起動ファイルの該当部分を連結記号と警告も含めて元に戻す。第4.2節で変更前の内容と属性に照らして確認する。ファイルを戻しても現在の規則は残り得る。</p>
 <p>現在のカーネルからも外すときは、第2.2節で <code>parent</code>、<code>pref</code>、表、バケット、完全な <code>fh</code>、宛先、<code>flowid</code> が一致するか確認する。<strong>次は追加した規則が今も <code>800::64</code> のときだけ</strong>使う。すでに消えていれば削除しない。ハンドルを省いて他の規則を巻き込まない。</p>
 <pre><code class="language-sh">printf '%s\n' '【今回の /32 だけを削除】' &amp;&amp;
 /sbin/tc filter del dev veth0 parent 1: protocol ip prio 1 handle 800::64 u32 &amp;&amp;
 printf '%s\n' '【/24 の残存と /32 の消失】' &amp;&amp;
 /sbin/tc filter show dev veth0 parent 1:
 </code></pre>
-<p>.42 が <code>1:20</code> に戻ることを第3.3節で確認する。新設全体を撤去する場合は、その root をこの設定だけが所有し、配下の規則と滞留パケットの破棄、帯域制限の解除を許容できる場合に限り、作業者が変更前の管理定義に戻す。<code>/32</code> だけを戻す作業で root を削除しない。</p>
+<p>変更前に対象の <code>/24</code> だけがあった例では、現行規則を戻した直後と次回の計画起動後に、第2.2節の照会で <code>/24</code> が残り、今回の <code>/32</code> がないことを確認する。追加時の「1件」を満たすために再追加しない。設定上は .42 も .43 も <code>1:20</code> に戻る。実際の振り分けは第3.3節の方法で確認し、通信が混在した累積値だけなら判断を保留する。</p>
+<p>新設全体を撤去する場合は、その root をこの設定だけが所有し、配下の規則と滞留パケットの破棄、帯域制限の解除を許容できる場合に限り、作業者が変更前の管理定義に戻す。<code>/32</code> だけを戻す作業で root を削除しない。</p>
 <h2 id="6-ol69-の-iproute-で実効帯域と再起動を検証する"><span id="5-分類の確認と合成試験の結果"></span>6. OL6.9 の iproute で実効帯域と再起動を検証する<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-ol69-の-iproute-で実効帯域と再起動を検証する" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
 <h3 id="61-実測結果">6.1 実測結果<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#61-実測結果" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
 <p>2026-12-22、同じ仮想ディスクで仮想マシンを4回起動した。各回とも電源を落としてから次の起動を行い、起動 ID が変わったことを確認した。<strong>一時追加は消え、直書きした設定は復元され、直書きを戻すと元の分類に戻った。</strong> 表の速度はすべて Mbit/s。</p>

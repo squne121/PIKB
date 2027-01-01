@@ -20,6 +20,8 @@ sources:
   resource: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/risk_reduction_and_recovery_operations/troubleshooting-problems-by-using-log-files
 - id: audit-fields
   resource: https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files
+- id: lastb
+  resource: https://manpages.debian.org/bookworm/util-linux/last.1.en.html
 - id: last
   resource: https://man7.org/linux/man-pages/man1/last.1.html
 - id: journal
@@ -67,7 +69,7 @@ flowchart TD
 
 | 問い | 既存記録の候補 | 読む欄と限界 |
 |---|---|---|
-| 誰の認証が通ったか | `/var/log/secure` と世代ファイル、認証基盤、`wtmp`・`btmp` | 時刻、アカウント、接続元、認証方式、セッション。本人が操作した証明にはならない |
+| どのアカウントの認証が成功・失敗したか | `/var/log/secure` と世代ファイル、認証基盤。ログイン履歴は `wtmp`、失敗の照合には記録が残る場合に限り `btmp` を使う。対象版の記録方式も確認する[^lastb] | 時刻、アカウント、接続元、認証方式、セッション。本人が操作した証明にはならない |
 | 何が実行されたか | `/var/log/audit/audit.log`、権限利用記録、サービスのログ | イベント番号、ログイン時の識別子、実効権限、実行ファイル。監査が有効だった範囲に限る |
 | どこへ通信したか | 保存済みソケット一覧、通信機器や接続先の記録 | 両端の IP・ポート、プロトコル、状態、時刻。現在の一覧で終了済み接続は復元できない |
 | 何が変わったか | `/var/log/messages`、`/var/log/cron`、サービス定義、パッケージ更新履歴 | 承認済みの構成や変更予定と照合。更新日時だけで実行者は決められない |
@@ -170,6 +172,8 @@ grep -nF -- 'msg=audit(1797760918.123:12345)' ./copy/var/log/audit/audit.log
 
 ### 3.3 対応する解析ツールがある場合
 
+以下の `lastb` は Debian bookworm の util-linux のマニュアルで確認した例です。解析側で同じオプションと記録形式を扱える場合に限ります。対象の RHEL・Oracle Linux での導入や記録の有無は別に確認します。[^lastb]
+
 ```sh
 last -f ./copy/var/log/wtmp -n 10
 lastb -f ./copy/var/log/btmp -n 10
@@ -178,7 +182,7 @@ ausearch -if ./copy/var/log/audit/audit.log -a 12345
 
 `-f` や `-if` で複製側を指定し、解析端末自身の履歴の混入を防ぎます。直近10件は形式の確認用です。古い事象は世代や範囲を見直します。監査の番号だけで絞ったら、元の時刻と起動区間も照合します。権限とバイナリ形式の互換性を確認してください。[^last][^audit]
 
-保存済みのジャーナルがあり、解析側が次の引数に対応するときだけ、対象の journal ファイル群を含むディレクトリを指定します。下記は UTC での例です。[^journal]
+保存済みのジャーナルがあり、解析側が次の引数に対応するときだけ、対象の journal ファイル群を含むディレクトリを指定します。下記の例は UTC の10時05分00秒までです。日付と時差をそろえると、10時05分30秒の記録は 3.1 の月名形式の検索には含まれますが、下記の検索では範囲外です。記録の有無を比べる前に、開始時刻と終了時刻をそろえてください。[^journal]
 
 ```sh
 TZ=UTC journalctl --directory=./copy/journal-host --since '2026-12-20 10:00:00' --until '2026-12-20 10:05:00' --no-pager
@@ -223,6 +227,7 @@ TZ=UTC journalctl --directory=./copy/journal-host --since '2026-12-20 10:00:00' 
 [^ol]: [Oracle Linux 7 ｜ 監査ログとシステムログ](https://docs.oracle.com/en/operating-systems/oracle-linux/7/security/security-ImplementingOracleLinuxSecurity.html)
 [^rhlog]: [Red Hat Enterprise Linux ｜ ログの種類・保存先と journal](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/risk_reduction_and_recovery_operations/troubleshooting-problems-by-using-log-files)
 [^audit-fields]: [Red Hat Enterprise Linux 7 ｜ 監査レコードの読み方](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html/security_guide/sec-understanding_audit_log_files)
+[^lastb]: [Debian bookworm の util-linux ｜ last・lastb の DESCRIPTION と NOTES](https://manpages.debian.org/bookworm/util-linux/last.1.en.html)
 [^last]: [last マニュアル ｜ wtmp](https://man7.org/linux/man-pages/man1/last.1.html)
 [^journal]: [journalctl マニュアル ｜ 異なる保存先の照会](https://man7.org/linux/man-pages/man1/journalctl.1.html)
 [^ss]: [ss マニュアル ｜ ソケット状態と表示対象](https://man7.org/linux/man-pages/man8/ss.8.html)

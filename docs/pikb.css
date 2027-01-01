@@ -78,3 +78,5 @@ article figure.flow{max-width:480px;width:100%;margin:1.5rem auto;color:var(--se
 .supplement-body h3{font-size:1.12rem}
 .supplement-body .flow{margin:1.3rem auto}
 .supplement button{margin:.75rem 0}
+
+html{width:100%}
